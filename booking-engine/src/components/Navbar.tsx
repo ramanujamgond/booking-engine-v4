@@ -20,10 +20,9 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-5 text-xs font-medium">
-          <a href="#rooms" className="hover:text-cta transition-colors">Rooms</a>
-          <a href="#experiences" className="hover:text-cta transition-colors">Add-ons</a>
-          <a href="#reviews" className="hover:text-cta transition-colors">Reviews</a>
-          <a href="#policies" className="hover:text-cta transition-colors">Policies</a>
+          <a href="/#rooms" className="hover:text-cta transition-colors">Rooms</a>
+          <a href="/packages" className="hover:text-cta transition-colors">Packages</a>
+          <a href="/experiences" className="hover:text-cta transition-colors">Experiences</a>
         </div>
 
         {/* Right side */}
@@ -47,10 +46,9 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="md:hidden bg-bg border-t border-border-light px-4 py-3 space-y-2">
-          <a href="#rooms" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Rooms</a>
-          <a href="#experiences" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Add-ons</a>
-          <a href="#reviews" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Reviews</a>
-          <a href="#policies" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Policies</a>
+          <a href="/#rooms" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Rooms</a>
+          <a href="/packages" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Packages</a>
+          <a href="/experiences" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Experiences</a>
         </div>
       )}
     </nav>

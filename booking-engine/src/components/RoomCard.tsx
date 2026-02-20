@@ -19,6 +19,7 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
   const savings = bestOtaRate - room.baseRate;
   const savingsPercent = Math.round((savings / bestOtaRate) * 100);
   const galleryImages = room.gallery ?? [room.image];
+  const soldOut = room.available === 0;
 
   return (
     <>
@@ -27,7 +28,7 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.08, duration: 0.4 }}
-      className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group ${inCart ? "ring-2 ring-cta" : ""}`}
+      className={`bg-white rounded-xl overflow-hidden shadow-sm transition-all group ${soldOut ? "opacity-60 grayscale" : "hover:shadow-md"} ${inCart ? "ring-2 ring-cta" : ""}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden cursor-pointer" onClick={() => setGalleryOpen(true)}>
         <img src={room.image} alt={room.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -36,9 +37,14 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
             <Flame className="w-2.5 h-2.5" /> Popular
           </div>
         )}
-        {room.available <= 3 && (
+        {room.available <= 3 && room.available > 0 && (
           <div className="absolute top-2 right-2 bg-error/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
             {room.available} left
+          </div>
+        )}
+        {soldOut && (
+          <div className="absolute top-2 right-2 bg-text/80 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+            Sold Out
           </div>
         )}
         <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-[10px] px-1.5 py-0.5 rounded-full">
@@ -51,22 +57,22 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
         )}
       </div>
 
-      <div className="p-4">
-        <h3 className="font-heading text-base font-semibold mb-1">{room.name}</h3>
-        <p className="text-muted text-xs mb-2 line-clamp-2">{room.description}</p>
-        <div className="flex flex-wrap gap-2 text-[11px] text-muted mb-3">
+      <div className="p-3">
+        <h3 className="font-heading text-sm font-semibold mb-1">{room.name}</h3>
+        <p className="text-muted text-[11px] mb-1.5 line-clamp-2">{room.description}</p>
+        <div className="flex flex-wrap gap-2 text-[10px] text-muted mb-2">
           <span className="flex items-center gap-1"><Maximize2 className="w-3 h-3" /> {room.size}</span>
           <span className="flex items-center gap-1"><Users className="w-3 h-3" /> Up to {room.maxGuests}</span>
           <span className="flex items-center gap-1"><Bed className="w-3 h-3" /> {room.bedType}</span>
         </div>
-        <div className="flex flex-wrap gap-1 mb-3">
+        <div className="flex flex-wrap gap-1 mb-2">
           {room.inclusions.slice(0, 3).map((inc) => (
             <span key={inc} className="inline-flex items-center gap-0.5 text-[10px] bg-bg px-1.5 py-0.5 rounded-full text-cta font-medium">
               <Check className="w-2.5 h-2.5" /> {inc}
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] text-muted mb-3">
+        <div className="flex items-center gap-1.5 text-[10px] text-muted mb-2">
           <TrendingDown className="w-3 h-3 text-cta" />
           Save <span className="text-cta font-semibold">${savings}/night</span> vs OTAs
         </div>
@@ -80,12 +86,17 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
             <p className="text-[10px] text-muted">per night · taxes included</p>
           </div>
           <button
-            onClick={() => openRoomConfig(room.id)}
+            onClick={() => !soldOut && openRoomConfig(room.id)}
+            disabled={soldOut}
             className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors ${
-              inCart ? "bg-cta/10 text-cta border border-cta" : "bg-cta text-white hover:bg-cta-hover"
+              soldOut
+                ? "bg-muted/20 text-muted cursor-not-allowed"
+                : inCart
+                  ? "bg-cta/10 text-cta border border-cta"
+                  : "bg-cta text-white hover:bg-cta-hover"
             }`}
           >
-            {inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
+            {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
           </button>
         </div>
       </div>

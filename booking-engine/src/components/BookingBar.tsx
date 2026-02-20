@@ -9,8 +9,16 @@ import AddOnsModal from "./AddOnsModal";
 export default function BookingBar() {
   const { state, removeFromCart, nights, cartTotal } = useBooking();
   const [showAddOns, setShowAddOns] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
 
-  if (state.cart.length === 0) return null;
+  const handleRemove = (index: number) => {
+    const name = state.cart[index]?.roomName ?? "Room";
+    removeFromCart(index);
+    setToast(`${name} removed from booking`);
+    setTimeout(() => setToast(null), 2500);
+  };
+
+  if (state.cart.length === 0 && !toast) return null;
 
   return (
     <>
@@ -38,7 +46,7 @@ export default function BookingBar() {
                       <span className="font-medium">{item.roomName}</span>
                       <span className="text-muted"> · {meal?.shortCode} · {item.adults}A{item.children > 0 ? `+${item.children}C` : ""}</span>
                     </div>
-                    <button onClick={() => removeFromCart(i)} className="text-muted hover:text-error" aria-label="Remove">
+                    <button onClick={() => handleRemove(i)} className="text-muted hover:text-error" aria-label="Remove">
                       <X className="w-3 h-3" />
                     </button>
                   </div>
@@ -67,6 +75,21 @@ export default function BookingBar() {
             </div>
           </div>
         </motion.div>
+      </AnimatePresence>
+
+      {/* Remove toast */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-text text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-float flex items-center gap-2"
+          >
+            <X className="w-3 h-3 text-error" />
+            {toast}
+          </motion.div>
+        )}
       </AnimatePresence>
 
       {showAddOns && <AddOnsModal onClose={() => setShowAddOns(false)} />}

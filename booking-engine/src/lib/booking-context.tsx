@@ -33,6 +33,7 @@ interface BookingContextType {
   openRoomConfig: (roomId: number) => void;
   closeRoomConfig: () => void;
   addToCart: (item: CartRoom) => void;
+  addToCartAndClose: (items: CartRoom[]) => void;
   removeFromCart: (index: number) => void;
   toggleAddOn: (id: number) => void;
   nights: number;
@@ -76,7 +77,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, configuringRoom: null }));
 
   const addToCart = (item: CartRoom) =>
-    setState((s) => ({ ...s, cart: [...s.cart, item], configuringRoom: null }));
+    setState((s) => ({ ...s, cart: [...s.cart, item] }));
+
+  const addToCartAndClose = (items: CartRoom[]) =>
+    setState((s) => ({ ...s, cart: [...s.cart, ...items], configuringRoom: null }));
 
   const removeFromCart = (index: number) =>
     setState((s) => ({ ...s, cart: s.cart.filter((_, i) => i !== index) }));
@@ -92,7 +96,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   return (
     <BookingContext.Provider value={{
       state, setSearch, openRoomConfig, closeRoomConfig,
-      addToCart, removeFromCart, toggleAddOn,
+      addToCart, addToCartAndClose, removeFromCart, toggleAddOn,
       nights, assignedAdults, assignedChildren,
       remainingAdults, remainingChildren, cartTotal,
     }}>

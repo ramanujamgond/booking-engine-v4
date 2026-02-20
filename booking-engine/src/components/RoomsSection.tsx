@@ -4,9 +4,23 @@ import { LayoutList, LayoutGrid } from "lucide-react";
 import { rooms } from "@/lib/mock-data";
 import RoomCard from "./RoomCard";
 import RoomListCard from "./RoomListCard";
+import Dropdown from "./Dropdown";
+
+const sortOptions = [
+  { value: "price-asc", label: "Price: Low to High" },
+  { value: "price-desc", label: "Price: High to Low" },
+  { value: "popular", label: "Most Popular" },
+];
 
 export default function RoomsSection() {
   const [view, setView] = useState<"list" | "grid">("list");
+  const [sort, setSort] = useState("price-asc");
+
+  const sorted = [...rooms].sort((a, b) => {
+    if (sort === "price-desc") return b.baseRate - a.baseRate;
+    if (sort === "popular") return (b.popular ? 1 : 0) - (a.popular ? 1 : 0);
+    return a.baseRate - b.baseRate;
+  });
 
   return (
     <section id="rooms" className="max-w-7xl mx-auto px-4 sm:px-8 py-6">
@@ -22,11 +36,7 @@ export default function RoomsSection() {
         <div className="flex items-center gap-2">
           <div className="hidden sm:flex items-center gap-2 text-xs mr-2">
             <span className="text-muted">Sort:</span>
-            <select className="bg-white border border-border-light rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-cta/30">
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
-              <option>Most Popular</option>
-            </select>
+            <Dropdown options={sortOptions} value={sort} onChange={setSort} className="w-44" />
           </div>
           <div className="flex bg-tag-bg rounded-lg p-0.5">
             <button
@@ -49,13 +59,13 @@ export default function RoomsSection() {
 
       {view === "list" ? (
         <div className="space-y-3">
-          {rooms.map((room, i) => (
+          {sorted.map((room, i) => (
             <RoomListCard key={room.id} room={room} index={i} />
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {rooms.map((room, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {sorted.map((room, i) => (
             <RoomCard key={room.id} room={room} index={i} />
           ))}
         </div>

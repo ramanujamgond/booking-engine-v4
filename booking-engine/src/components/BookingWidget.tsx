@@ -1,8 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
-import { CalendarDays, Users, Search, Minus, Plus, Sparkles, Bot } from "lucide-react";
+import { Users, Search, Minus, Plus, Sparkles, Bot } from "lucide-react";
 import { useState } from "react";
 import { useBooking } from "@/lib/booking-context";
+import DateRangePicker from "./DateRangePicker";
 
 export default function BookingWidget() {
   const { state, setSearch, nights } = useBooking();
@@ -44,27 +45,27 @@ export default function BookingWidget() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label className="text-xs text-muted font-medium mb-1 block">Check-in</label>
-              <div className="relative">
-                <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
-                <input type="date" value={checkIn} onChange={(e) => update({ checkIn: e.target.value })}
-                  className="w-full pl-10 pr-3 py-2.5 bg-bg rounded-xl text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            {/* Date Range Picker */}
+            <div className="sm:col-span-2 lg:col-span-2">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="text-xs text-muted font-medium mb-1 block">Check-in</label>
+                <label className="text-xs text-muted font-medium mb-1 block">Check-out</label>
               </div>
+              <DateRangePicker
+                checkIn={checkIn}
+                checkOut={checkOut}
+                onChange={(ci, co) => update({ checkIn: ci, checkOut: co })}
+              />
             </div>
-            <div>
-              <label className="text-xs text-muted font-medium mb-1 block">Check-out</label>
-              <div className="relative">
-                <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
-                <input type="date" value={checkOut} onChange={(e) => update({ checkOut: e.target.value })}
-                  className="w-full pl-10 pr-3 py-2.5 bg-bg rounded-xl text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
-              </div>
-            </div>
+
+            {/* Guests */}
             <div className="relative">
               <label className="text-xs text-muted font-medium mb-1 block">Guests</label>
               <button onClick={() => setShowGuests(!showGuests)}
-                className="w-full flex items-center gap-2 pl-10 pr-3 py-2.5 bg-bg rounded-xl text-sm border border-border-light text-left relative">
+                className={`w-full flex items-center gap-2 pl-9 pr-3 h-[42px] bg-bg rounded-xl text-sm border text-left relative transition-all ${
+                  showGuests ? "border-cta ring-2 ring-cta/20" : "border-border-light hover:border-cta/40"
+                }`}>
                 <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                 {totalAdults} Adult{totalAdults > 1 ? "s" : ""}{totalChildren > 0 ? `, ${totalChildren} Child${totalChildren > 1 ? "ren" : ""}` : ""}
               </button>
@@ -90,15 +91,11 @@ export default function BookingWidget() {
                 </div>
               )}
             </div>
-            <div>
-              <label className="text-xs text-muted font-medium mb-1 block">Duration</label>
-              <div className="flex items-center h-[42px] px-3 bg-bg rounded-xl text-sm border border-border-light">
-                {nights} Night{nights > 1 ? "s" : ""}
-              </div>
-            </div>
+
+            {/* Search button */}
             <div className="flex items-end">
-              <button className="w-full flex items-center justify-center gap-2 bg-cta text-white font-semibold px-4 py-2.5 rounded-full hover:bg-cta-hover transition-colors text-sm">
-                <Search className="w-4 h-4" /> Search
+              <button className="w-full flex items-center justify-center gap-2 bg-cta text-white font-semibold px-4 h-[42px] rounded-full hover:bg-cta-hover transition-colors text-sm">
+                <Search className="w-4 h-4" /> Search Rooms
               </button>
             </div>
           </div>

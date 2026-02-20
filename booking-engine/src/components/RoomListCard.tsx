@@ -33,6 +33,7 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
   const savings = bestOtaRate - room.baseRate;
   const savingsPercent = Math.round((savings / bestOtaRate) * 100);
   const galleryImages = room.gallery ?? [room.image];
+  const soldOut = room.available === 0;
 
   return (
     <>
@@ -41,7 +42,7 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
-      className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row ${inCart ? "ring-2 ring-cta" : ""}`}
+      className={`bg-white rounded-xl overflow-hidden shadow-sm transition-all flex flex-col sm:flex-row ${soldOut ? "opacity-60 grayscale" : "hover:shadow-md"} ${inCart ? "ring-2 ring-cta" : ""}`}
     >
       {/* Image */}
       <div className="relative w-full sm:w-56 md:w-64 shrink-0 cursor-pointer" onClick={() => setGalleryOpen(true)}>
@@ -58,9 +59,14 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
             <Flame className="w-2.5 h-2.5" /> Popular
           </div>
         )}
-        {room.available <= 3 && (
+        {room.available <= 3 && room.available > 0 && (
           <div className="absolute top-2 right-2 bg-error/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
             {room.available} left
+          </div>
+        )}
+        {soldOut && (
+          <div className="absolute top-2 right-2 bg-text/80 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+            Sold Out
           </div>
         )}
         <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-[10px] px-1.5 py-0.5 rounded-full">
@@ -122,12 +128,17 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
             <p className="text-[10px] text-muted">per night · taxes included</p>
           </div>
           <button
-            onClick={() => openRoomConfig(room.id)}
+            onClick={() => !soldOut && openRoomConfig(room.id)}
+            disabled={soldOut}
             className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors shrink-0 ${
-              inCart ? "bg-cta/10 text-cta border border-cta" : "bg-cta text-white hover:bg-cta-hover"
+              soldOut
+                ? "bg-muted/20 text-muted cursor-not-allowed"
+                : inCart
+                  ? "bg-cta/10 text-cta border border-cta"
+                  : "bg-cta text-white hover:bg-cta-hover"
             }`}
           >
-            {inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
+            {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
           </button>
         </div>
       </div>

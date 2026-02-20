@@ -154,6 +154,31 @@ export const rooms = [
     popular: true,
     otaRates: { "Booking.com": 1399, "Expedia": 1349, "Hotels.com": 1379 },
   },
+  {
+    id: 5,
+    name: "Presidential Suite",
+    description: "The crown jewel of Grand Hotel Paradise. Two bedrooms, private infinity pool, personal chef, and panoramic ocean views from every room.",
+    size: "180 m²",
+    maxGuests: 4,
+    maxAdults: 4,
+    maxChildren: 2,
+    bedType: "2 King Beds",
+    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80",
+    ],
+    baseRate: 2499,
+    originalRate: 2999,
+    currency: "USD",
+    highlights: ["Private Infinity Pool", "Personal Chef", "Two Bedrooms"],
+    bestFor: "VIP Guests",
+    inclusions: ["All Inclusive", "Butler Service", "Spa Access", "Sunset Cruise", "Airport Transfer", "Private Chef"],
+    available: 0,
+    popular: false,
+    otaRates: { "Booking.com": 2899, "Expedia": 2799, "Hotels.com": 2849 },
+  },
 ];
 
 export const reviews = [
@@ -174,15 +199,16 @@ export const addOns = [
 ];
 
 export const calendarRates: Record<string, { rate: number; available: boolean; special?: string }> = {};
-const baseDate = new Date(2026, 2, 1);
-for (let i = 0; i < 60; i++) {
+const baseDate = new Date(2026, 1, 1);
+for (let i = 0; i < 365; i++) {
   const d = new Date(baseDate);
   d.setDate(d.getDate() + i);
   const key = d.toISOString().split("T")[0];
   const isWeekend = d.getDay() === 0 || d.getDay() === 6;
   const rate = isWeekend ? 349 : 299;
-  const available = Math.random() > 0.1;
-  const special = i >= 10 && i <= 17 ? "Early Bird 20% Off" : undefined;
+  const available = Math.random() > 0.05;
+  const month = d.getMonth();
+  const special = (month === 2 && d.getDate() >= 10 && d.getDate() <= 17) ? "Early Bird 20% Off" : undefined;
   calendarRates[key] = { rate, available, special };
 }
 
@@ -192,4 +218,151 @@ export const socialProofEvents = [
   { name: "A family from Tokyo", action: "just booked a Garden Villa", time: "8 min ago" },
   { name: "A traveler from Dubai", action: "just booked a Premium Suite", time: "12 min ago" },
   { name: "A guest from Sydney", action: "is viewing rooms right now", time: "just now" },
+];
+
+export const packages = [
+  {
+    id: 1,
+    name: "Romantic Escape",
+    tagline: "3 nights of pure romance",
+    description: "Overwater Bungalow with candlelit beach dinner, couples spa, sunset cruise, and champagne on arrival.",
+    nights: 3,
+    roomType: "Overwater Bungalow",
+    price: 4299,
+    originalPrice: 5200,
+    perNight: 1433,
+    image: "https://images.unsplash.com/photo-1439130490301-25e322d88054?w=800&q=80",
+    includes: ["Overwater Bungalow", "Beach Dinner for 2", "Couples Spa", "Sunset Cruise", "Champagne"],
+    badge: "Most Popular",
+    maxGuests: 2,
+  },
+  {
+    id: 2,
+    name: "Family Fun Week",
+    tagline: "7 nights of adventure for the whole family",
+    description: "Garden Villa with kids activities, snorkeling trip, full board meals, and airport transfers included.",
+    nights: 7,
+    roomType: "Garden Villa",
+    price: 6499,
+    originalPrice: 8100,
+    perNight: 928,
+    image: "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&q=80",
+    includes: ["Garden Villa", "Full Board", "Kids Club Access", "Snorkeling Trip", "Airport Transfer", "Family Photoshoot"],
+    badge: "Best Value",
+    maxGuests: 4,
+  },
+  {
+    id: 3,
+    name: "Wellness Retreat",
+    tagline: "5 nights to reset mind & body",
+    description: "Premium Suite with daily spa treatments, yoga sessions, healthy cuisine, and meditation classes.",
+    nights: 5,
+    roomType: "Premium Suite",
+    price: 3899,
+    originalPrice: 4750,
+    perNight: 780,
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80",
+    includes: ["Premium Suite", "Daily Spa Treatment", "Yoga Sessions", "Healthy Meal Plan", "Meditation Class"],
+    badge: null,
+    maxGuests: 2,
+  },
+  {
+    id: 4,
+    name: "Adventure Seeker",
+    tagline: "4 nights of thrills & exploration",
+    description: "Deluxe Ocean View with diving excursion, jet ski, island hopping, and half board meals.",
+    nights: 4,
+    roomType: "Deluxe Ocean View",
+    price: 2199,
+    originalPrice: 2800,
+    perNight: 550,
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+    includes: ["Deluxe Ocean View", "Diving Excursion", "Jet Ski Session", "Island Hopping", "Half Board"],
+    badge: null,
+    maxGuests: 2,
+  },
+];
+
+export const experiences = [
+  {
+    id: 1,
+    name: "Sunrise Yoga on the Beach",
+    description: "Start your day with a guided yoga session on the white sand beach as the sun rises over the Indian Ocean.",
+    duration: "1 hour",
+    price: 45,
+    per: "person",
+    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80",
+    category: "Wellness",
+    time: "6:30 AM",
+    available: true,
+  },
+  {
+    id: 2,
+    name: "Private Sunset Cruise",
+    description: "Sail on a traditional dhoni boat with cocktails and canapés while watching dolphins play at sunset.",
+    duration: "2 hours",
+    price: 180,
+    per: "couple",
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
+    category: "Adventure",
+    time: "5:00 PM",
+    available: true,
+  },
+  {
+    id: 3,
+    name: "Underwater Dining Experience",
+    description: "Dine 5 meters below sea level surrounded by coral reefs and marine life. 6-course tasting menu included.",
+    duration: "2.5 hours",
+    price: 350,
+    per: "person",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+    category: "Dining",
+    time: "7:00 PM",
+    available: true,
+  },
+  {
+    id: 4,
+    name: "Guided Reef Snorkeling",
+    description: "Explore the house reef with a marine biologist. Spot turtles, rays, and over 200 species of tropical fish.",
+    duration: "1.5 hours",
+    price: 65,
+    per: "person",
+    image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&q=80",
+    category: "Adventure",
+    time: "9:00 AM",
+    available: true,
+  },
+  {
+    id: 5,
+    name: "Maldivian Cooking Class",
+    description: "Learn to cook traditional Maldivian dishes with our head chef using fresh local ingredients.",
+    duration: "2 hours",
+    price: 85,
+    per: "person",
+    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80",
+    category: "Dining",
+    time: "10:00 AM",
+    available: true,
+  },
+  {
+    id: 6,
+    name: "Full Day Island Hopping",
+    description: "Visit 3 local islands, swim with whale sharks, enjoy a beach BBQ lunch, and explore Maldivian culture.",
+    duration: "Full day",
+    price: 220,
+    per: "person",
+    image: "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&q=80",
+    category: "Adventure",
+    time: "8:00 AM",
+    available: false,
+  },
+];
+
+export const nearbyPlaces = [
+  { name: "Velana International Airport", distance: "25 min by speedboat", type: "Transport", icon: "plane" },
+  { name: "Maafushi Island", distance: "15 min by boat", type: "Island", icon: "palmtree" },
+  { name: "Banana Reef", distance: "10 min by boat", type: "Diving", icon: "fish" },
+  { name: "Malé City", distance: "30 min by speedboat", type: "City", icon: "building" },
+  { name: "Gulhi Island Beach", distance: "20 min by boat", type: "Beach", icon: "sun" },
+  { name: "Kuda Giri Wreck", distance: "12 min by boat", type: "Diving", icon: "anchor" },
 ];
