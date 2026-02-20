@@ -11,6 +11,7 @@ import SocialProofBar from "@/components/SocialProofToast";
 import AiConcierge from "@/components/AiConcierge";
 import BookingBar from "@/components/BookingBar";
 import RoomConfigModal from "@/components/RoomConfigModal";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       <BookingBar />
       <RoomConfigModal />
       <AiConcierge />
+      <ThemeSwitcher />
     </>
   );
 }
