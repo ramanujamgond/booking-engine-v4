@@ -1,0 +1,101 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Users, Maximize2, Bed, Check, TrendingDown, Flame, ArrowRight, Eye, Images } from "lucide-react";
+import { useBooking } from "@/lib/booking-context";
+import ImageGallery from "./ImageGallery";
+
+interface Room {
+  id: number; name: string; description: string; size: string; maxGuests: number;
+  bedType: string; image: string; gallery?: string[]; baseRate: number; originalRate: number; currency: string;
+  inclusions: string[]; available: number; popular: boolean; otaRates: Record<string, number>;
+}
+
+export default function RoomCard({ room, index }: { room: Room; index: number }) {
+  const { openRoomConfig, state } = useBooking();
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const inCart = state.cart.some((c) => c.roomId === room.id);
+  const bestOtaRate = Math.min(...Object.values(room.otaRates));
+  const savings = bestOtaRate - room.baseRate;
+  const savingsPercent = Math.round((savings / bestOtaRate) * 100);
+  const galleryImages = room.gallery ?? [room.image];
+
+  return (
+    <>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.08, duration: 0.4 }}
+      className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group ${inCart ? "ring-2 ring-cta" : ""}`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden cursor-pointer" onClick={() => setGalleryOpen(true)}>
+        <img src={room.image} alt={room.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        {room.popular && (
+          <div className="absolute top-2 left-2 flex items-center gap-1 bg-warning text-text text-[10px] font-semibold px-2 py-0.5 rounded-full">
+            <Flame className="w-2.5 h-2.5" /> Popular
+          </div>
+        )}
+        {room.available <= 3 && (
+          <div className="absolute top-2 right-2 bg-error/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+            {room.available} left
+          </div>
+        )}
+        <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-[10px] px-1.5 py-0.5 rounded-full">
+          <Eye className="w-2.5 h-2.5" /> 12 viewing
+        </div>
+        {galleryImages.length > 1 && (
+          <div className="absolute bottom-2 right-2 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-[10px] px-1.5 py-0.5 rounded-full">
+            <Images className="w-2.5 h-2.5" /> {galleryImages.length}
+          </div>
+        )}
+      </div>
+
+      <div className="p-4">
+        <h3 className="font-heading text-base font-semibold mb-1">{room.name}</h3>
+        <p className="text-muted text-xs mb-2 line-clamp-2">{room.description}</p>
+        <div className="flex flex-wrap gap-2 text-[11px] text-muted mb-3">
+          <span className="flex items-center gap-1"><Maximize2 className="w-3 h-3" /> {room.size}</span>
+          <span className="flex items-center gap-1"><Users className="w-3 h-3" /> Up to {room.maxGuests}</span>
+          <span className="flex items-center gap-1"><Bed className="w-3 h-3" /> {room.bedType}</span>
+        </div>
+        <div className="flex flex-wrap gap-1 mb-3">
+          {room.inclusions.slice(0, 3).map((inc) => (
+            <span key={inc} className="inline-flex items-center gap-0.5 text-[10px] bg-bg px-1.5 py-0.5 rounded-full text-cta font-medium">
+              <Check className="w-2.5 h-2.5" /> {inc}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-1.5 text-[10px] text-muted mb-3">
+          <TrendingDown className="w-3 h-3 text-cta" />
+          Save <span className="text-cta font-semibold">${savings}/night</span> vs OTAs
+        </div>
+        <div className="flex items-end justify-between pt-3 border-t border-border-light">
+          <div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl font-semibold">${room.baseRate}</span>
+              <span className="text-xs text-muted line-through">${room.originalRate}</span>
+              <span className="text-[10px] text-cta font-semibold bg-cta/10 px-1.5 py-0.5 rounded-full">{savingsPercent}% off</span>
+            </div>
+            <p className="text-[10px] text-muted">per night · taxes included</p>
+          </div>
+          <button
+            onClick={() => openRoomConfig(room.id)}
+            className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors ${
+              inCart ? "bg-cta/10 text-cta border border-cta" : "bg-cta text-white hover:bg-cta-hover"
+            }`}
+          >
+            {inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
+          </button>
+        </div>
+      </div>
+    </motion.div>
+
+    <AnimatePresence>
+      {galleryOpen && (
+        <ImageGallery images={galleryImages} onClose={() => setGalleryOpen(false)} />
+      )}
+    </AnimatePresence>
+    </>
+  );
+}

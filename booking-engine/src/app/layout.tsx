@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { BookingProvider } from "@/lib/booking-context";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Grand Hotel Paradise — Book Direct & Save",
+  description: "Experience luxury beachfront living. Book direct for the best rates, free upgrades, and exclusive perks.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
+      <body className="min-h-screen">
+        <BookingProvider>
+          {children}
+        </BookingProvider>
+      </body>
+    </html>
+  );
+}
