@@ -200,10 +200,12 @@ export default function ThemeSwitcher() {
 
   useEffect(() => {
     const saved = localStorage.getItem("hotel-theme");
-    if (saved) {
-      setActive(saved);
+    if (saved && themes.find((t) => t.id === saved)) {
       applyTheme(saved);
+    } else {
+      applyTheme("default");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function applyTheme(id: string) {
