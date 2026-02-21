@@ -19,12 +19,26 @@ export interface SearchParams {
   totalChildren: number;
 }
 
+export type Currency = "USD" | "INR" | "EUR";
+
+export const currencyConfig: Record<Currency, { symbol: string; rate: number }> = {
+  USD: { symbol: "$", rate: 1 },
+  INR: { symbol: "₹", rate: 83.5 },
+  EUR: { symbol: "€", rate: 0.92 },
+};
+
+export function formatPrice(amount: number, currency: Currency): string {
+  const { symbol, rate } = currencyConfig[currency];
+  const converted = Math.round(amount * rate);
+  return `${symbol}${converted.toLocaleString()}`;
+}
+
 interface BookingState {
   search: SearchParams;
   cart: CartRoom[];
   selectedAddOns: number[];
-  /** Which room is currently being configured (modal open) */
   configuringRoom: number | null;
+  currency: Currency;
 }
 
 interface BookingContextType {
@@ -42,6 +56,9 @@ interface BookingContextType {
   remainingAdults: number;
   remainingChildren: number;
   cartTotal: number;
+  currency: Currency;
+  setCurrency: (c: Currency) => void;
+  fp: (amount: number) => string;
 }
 
 const BookingContext = createContext<BookingContextType | null>(null);
@@ -52,6 +69,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     cart: [],
     selectedAddOns: [],
     configuringRoom: null,
+    currency: "USD" as Currency,
   });
 
   const nights = Math.max(1, Math.round(
@@ -93,12 +111,18 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         : [...s.selectedAddOns, id],
     }));
 
+  const setCurrency = (c: Currency) =>
+    setState((s) => ({ ...s, currency: c }));
+
+  const fp = (amount: number) => formatPrice(amount, state.currency);
+
   return (
     <BookingContext.Provider value={{
       state, setSearch, openRoomConfig, closeRoomConfig,
       addToCart, addToCartAndClose, removeFromCart, toggleAddOn,
       nights, assignedAdults, assignedChildren,
       remainingAdults, remainingChildren, cartTotal,
+      currency: state.currency, setCurrency, fp,
     }}>
       {children}
     </BookingContext.Provider>

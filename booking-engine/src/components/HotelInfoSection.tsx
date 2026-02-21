@@ -3,12 +3,12 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { hotel, nearbyPlaces } from "@/lib/mock-data";
 import {
-  Star, MapPin, Clock, Baby, PawPrint, CigaretteOff, XCircle,
+  Star, MapPin, Clock,
   Plane, Fish, Building, Sun, Anchor, TreePalm, Waves, Sparkles,
   Wifi, UtensilsCrossed, Dumbbell, Bell, Navigation,
 } from "lucide-react";
 
-const tabs = ["About", "Policies", "Nearby", "Map"];
+const tabs = ["About", "Nearby", "Map"];
 
 const iconMap: Record<string, React.ReactNode> = {
   plane: <Plane className="w-4 h-4" />,
@@ -103,31 +103,6 @@ function AboutTab() {
   );
 }
 
-function PoliciesTab() {
-  const policies = [
-    { icon: <XCircle className="w-4 h-4" />, title: "Cancellation", text: hotel.policies.cancellation },
-    { icon: <Clock className="w-4 h-4" />, title: "Check-in / Check-out", text: `Check-in from ${hotel.checkInTime} · Check-out by ${hotel.checkOutTime}` },
-    { icon: <Baby className="w-4 h-4" />, title: "Children", text: hotel.policies.children },
-    { icon: <PawPrint className="w-4 h-4" />, title: "Pets", text: hotel.policies.pets },
-    { icon: <CigaretteOff className="w-4 h-4" />, title: "Smoking", text: hotel.policies.smoking },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      {policies.map((p) => (
-        <div key={p.title} className="bg-bg rounded-xl p-4 flex gap-3">
-          <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-cta shrink-0">
-            {p.icon}
-          </div>
-          <div>
-            <p className="text-xs font-semibold mb-0.5">{p.title}</p>
-            <p className="text-[11px] text-muted leading-relaxed">{p.text}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function NearbyTab() {
   return (
@@ -166,7 +141,6 @@ function MapTab() {
 
 const tabContent: Record<string, () => React.JSX.Element> = {
   About: AboutTab,
-  Policies: PoliciesTab,
   Nearby: NearbyTab,
   Map: MapTab,
 };

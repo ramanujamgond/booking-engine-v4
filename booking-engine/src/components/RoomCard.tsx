@@ -8,11 +8,11 @@ import ImageGallery from "./ImageGallery";
 interface Room {
   id: number; name: string; description: string; size: string; maxGuests: number;
   bedType: string; image: string; gallery?: string[]; baseRate: number; originalRate: number; currency: string;
-  inclusions: string[]; available: number; popular: boolean; otaRates: Record<string, number>;
+  inclusions: string[]; available: number; nextAvailableDates?: string[]; popular: boolean; otaRates: Record<string, number>;
 }
 
 export default function RoomCard({ room, index }: { room: Room; index: number }) {
-  const { openRoomConfig, state } = useBooking();
+  const { openRoomConfig, state, fp } = useBooking();
   const [galleryOpen, setGalleryOpen] = useState(false);
   const inCart = state.cart.some((c) => c.roomId === room.id);
   const bestOtaRate = Math.min(...Object.values(room.otaRates));
@@ -74,13 +74,13 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
         </div>
         <div className="flex items-center gap-1.5 text-[10px] text-muted mb-2">
           <TrendingDown className="w-3 h-3 text-cta" />
-          Save <span className="text-cta font-semibold">${savings}/night</span> vs OTAs
+          Save <span className="text-cta font-semibold">{fp(savings)}/night</span> vs OTAs
         </div>
         <div className="flex items-end justify-between pt-3 border-t border-border-light">
           <div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl font-semibold">${room.baseRate}</span>
-              <span className="text-xs text-muted line-through">${room.originalRate}</span>
+              <span className="text-xl font-semibold">{fp(room.baseRate)}</span>
+              <span className="text-xs text-muted line-through">{fp(room.originalRate)}</span>
               <span className="text-[10px] text-cta font-semibold bg-cta/10 px-1.5 py-0.5 rounded-full">{savingsPercent}% off</span>
             </div>
             <p className="text-[10px] text-muted">per night · taxes included</p>
@@ -99,6 +99,14 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
             {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
           </button>
         </div>
+        {soldOut && room.nextAvailableDates && (
+          <div className="flex items-center gap-1.5 pt-2">
+            <span className="text-[10px] text-muted">Next available:</span>
+            {room.nextAvailableDates.map((d) => (
+              <span key={d} className="text-[10px] font-medium bg-bg px-2 py-0.5 rounded-full text-text/70">{d}</span>
+            ))}
+          </div>
+        )}
       </div>
     </motion.div>
 

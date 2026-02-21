@@ -7,7 +7,7 @@ import { X, Shield, Lock, ShoppingBag } from "lucide-react";
 import AddOnsModal from "./AddOnsModal";
 
 export default function BookingBar() {
-  const { state, removeFromCart, nights, cartTotal } = useBooking();
+  const { state, removeFromCart, nights, cartTotal, fp } = useBooking();
   const [showAddOns, setShowAddOns] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -63,7 +63,7 @@ export default function BookingBar() {
             {/* Right — Price + CTA */}
             <div className="flex items-center gap-4 shrink-0">
               <div className="text-right">
-                <p className="text-lg font-semibold">${cartTotal}</p>
+                <p className="text-lg font-semibold">{fp(cartTotal)}</p>
                 <p className="text-[10px] text-muted">{nights} night{nights > 1 ? "s" : ""} · taxes incl.</p>
               </div>
               <button

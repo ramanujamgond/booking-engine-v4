@@ -6,12 +6,12 @@ import RoomsSection from "@/components/RoomsSection";
 import DirectBookingBanner from "@/components/DirectBookingBanner";
 import ReviewsSection from "@/components/ReviewsSection";
 import HotelInfoSection from "@/components/HotelInfoSection";
+import PoliciesSection from "@/components/PoliciesSection";
 import Footer from "@/components/Footer";
 import SocialProofBar from "@/components/SocialProofToast";
 import AiConcierge from "@/components/AiConcierge";
 import BookingBar from "@/components/BookingBar";
 import RoomConfigModal from "@/components/RoomConfigModal";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function Home() {
   return (
@@ -24,12 +24,12 @@ export default function Home() {
       <DirectBookingBanner />
       <ReviewsSection />
       <HotelInfoSection />
+      <PoliciesSection />
       <Footer />
       <div className="h-16 bg-text" />
       <BookingBar />
       <RoomConfigModal />
       <AiConcierge />
-      <ThemeSwitcher />
     </>
   );
 }

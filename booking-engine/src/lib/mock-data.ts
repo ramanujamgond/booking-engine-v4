@@ -176,6 +176,7 @@ export const rooms = [
     bestFor: "VIP Guests",
     inclusions: ["All Inclusive", "Butler Service", "Spa Access", "Sunset Cruise", "Airport Transfer", "Private Chef"],
     available: 0,
+    nextAvailableDates: ["Mar 8", "Mar 12", "Mar 19"],
     popular: false,
     otaRates: { "Booking.com": 2899, "Expedia": 2799, "Hotels.com": 2849 },
   },

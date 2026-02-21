@@ -21,12 +21,13 @@ interface Room {
   currency: string;
   inclusions: string[];
   available: number;
+  nextAvailableDates?: string[];
   popular: boolean;
   otaRates: Record<string, number>;
 }
 
 export default function RoomListCard({ room, index }: { room: Room; index: number }) {
-  const { openRoomConfig, state } = useBooking();
+  const { openRoomConfig, state, fp } = useBooking();
   const [galleryOpen, setGalleryOpen] = useState(false);
   const inCart = state.cart.some((c) => c.roomId === room.id);
   const bestOtaRate = Math.min(...Object.values(room.otaRates));
@@ -112,8 +113,8 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
           <div className="flex items-center gap-2 text-[10px] text-muted">
             <TrendingDown className="w-3 h-3 text-cta shrink-0" />
             <span>
-              Save <span className="text-cta font-semibold">${savings}/night</span> vs OTAs
-              <span className="hidden md:inline"> — Booking.com ${room.otaRates["Booking.com"]}, Expedia ${room.otaRates["Expedia"]}</span>
+              Save <span className="text-cta font-semibold">{fp(savings)}/night</span> vs OTAs
+              <span className="hidden md:inline"> — Booking.com {fp(room.otaRates["Booking.com"])}, Expedia {fp(room.otaRates["Expedia"])}</span>
             </span>
           </div>
         </div>
@@ -121,25 +122,35 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
         <div className="flex items-end justify-between mt-3 pt-3 border-t border-border-light">
           <div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl font-semibold">${room.baseRate}</span>
-              <span className="text-xs text-muted line-through">${room.originalRate}</span>
+              <span className="text-xl font-semibold">{fp(room.baseRate)}</span>
+              <span className="text-xs text-muted line-through">{fp(room.originalRate)}</span>
               <span className="text-[10px] text-cta font-semibold bg-cta/10 px-1.5 py-0.5 rounded-full">{savingsPercent}% off</span>
             </div>
             <p className="text-[10px] text-muted">per night · taxes included</p>
           </div>
-          <button
-            onClick={() => !soldOut && openRoomConfig(room.id)}
-            disabled={soldOut}
-            className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors shrink-0 ${
-              soldOut
-                ? "bg-muted/20 text-muted cursor-not-allowed"
-                : inCart
-                  ? "bg-cta/10 text-cta border border-cta"
-                  : "bg-cta text-white hover:bg-cta-hover"
-            }`}
-          >
-            {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {soldOut && room.nextAvailableDates && (
+              <div className="flex items-center gap-1.5 mr-1">
+                <span className="text-[10px] text-muted">Next:</span>
+                {room.nextAvailableDates.map((d) => (
+                  <span key={d} className="text-[10px] font-medium bg-bg px-2 py-0.5 rounded-full text-text/70">{d}</span>
+                ))}
+              </div>
+            )}
+            <button
+              onClick={() => !soldOut && openRoomConfig(room.id)}
+              disabled={soldOut}
+              className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors shrink-0 ${
+                soldOut
+                  ? "bg-muted/20 text-muted cursor-not-allowed"
+                  : inCart
+                    ? "bg-cta/10 text-cta border border-cta"
+                    : "bg-cta text-white hover:bg-cta-hover"
+              }`}
+            >
+              {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
+            </button>
+          </div>
         </div>
       </div>
     </motion.div>

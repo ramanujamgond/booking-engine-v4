@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
-import { LayoutList, LayoutGrid } from "lucide-react";
+import { LayoutList, LayoutGrid, ArrowLeftRight } from "lucide-react";
 import { rooms } from "@/lib/mock-data";
 import RoomCard from "./RoomCard";
 import RoomListCard from "./RoomListCard";
 import Dropdown from "./Dropdown";
+import CompareModal from "./CompareModal";
 
 const sortOptions = [
   { value: "price-asc", label: "Price: Low to High" },
@@ -15,6 +16,7 @@ const sortOptions = [
 export default function RoomsSection() {
   const [view, setView] = useState<"list" | "grid">("list");
   const [sort, setSort] = useState("price-asc");
+  const [showCompare, setShowCompare] = useState(false);
 
   const sorted = [...rooms].sort((a, b) => {
     if (sort === "price-desc") return b.baseRate - a.baseRate;
@@ -34,6 +36,12 @@ export default function RoomsSection() {
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowCompare(true)}
+            className="flex items-center gap-1.5 text-xs font-medium bg-cta/10 text-cta px-3 py-1.5 rounded-full hover:bg-cta/20 transition-colors"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" /> Compare
+          </button>
           <div className="hidden sm:flex items-center gap-2 text-xs mr-2">
             <span className="text-muted">Sort:</span>
             <Dropdown options={sortOptions} value={sort} onChange={setSort} className="w-44" />
@@ -70,6 +78,8 @@ export default function RoomsSection() {
           ))}
         </div>
       )}
+
+      {showCompare && <CompareModal onClose={() => setShowCompare(false)} />}
     </section>
   );
 }

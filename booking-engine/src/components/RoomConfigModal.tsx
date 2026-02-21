@@ -12,7 +12,7 @@ interface RoomGuests {
 }
 
 export default function RoomConfigModal() {
-  const { state, closeRoomConfig, addToCartAndClose, remainingAdults, remainingChildren, nights } = useBooking();
+  const { state, closeRoomConfig, addToCartAndClose, remainingAdults, remainingChildren, nights, fp } = useBooking();
   const roomId = state.configuringRoom;
   const room = rooms.find((r) => r.id === roomId);
 
@@ -178,7 +178,7 @@ export default function RoomConfigModal() {
                       </div>
                       <p className="text-[10px] text-muted ml-6 leading-tight">{mp.description}</p>
                       <span className="text-[11px] font-semibold text-cta mt-1 ml-6">
-                        {mp.pricePerNight === 0 ? "Included" : `+$${mp.pricePerNight}/night`}
+                        {mp.pricePerNight === 0 ? "Included" : `+${fp(mp.pricePerNight)}/night`}
                       </span>
                       <input type="radio" name="mealPlan" value={mp.id}
                         checked={mealPlanId === mp.id} onChange={() => setMealPlanId(mp.id)} className="sr-only" />
@@ -234,23 +234,23 @@ export default function RoomConfigModal() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 gap-2.5">
               <div className="flex-1 bg-bg rounded-xl p-3 text-xs">
                 <div className="flex justify-between text-muted mb-1">
-                  <span>${room.baseRate} × {nights}n{quantity > 1 ? ` × ${quantity}` : ""}</span>
-                  <span>${room.baseRate * nights * quantity}</span>
+                  <span>{fp(room.baseRate)} × {nights}n{quantity > 1 ? ` × ${quantity}` : ""}</span>
+                  <span>{fp(room.baseRate * nights * quantity)}</span>
                 </div>
                 {meal.pricePerNight > 0 && (
                   <div className="flex justify-between text-muted mb-1">
                     <span>{meal.name} × {nights}n{quantity > 1 ? ` × ${quantity}` : ""}</span>
-                    <span>+${meal.pricePerNight * nights * quantity}</span>
+                    <span>+{fp(meal.pricePerNight * nights * quantity)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm font-semibold pt-2 border-t border-border-light mt-1">
                   <span>Total</span>
-                  <span>${total}</span>
+                  <span>{fp(total)}</span>
                 </div>
               </div>
               <button onClick={handleAdd} disabled={totalAssignedAdults < quantity}
                 className="sm:w-auto w-full bg-cta text-white text-sm font-semibold py-3 px-6 rounded-full hover:bg-cta-hover transition-colors disabled:opacity-50 shrink-0">
-                Add {quantity > 1 ? `${quantity} Rooms` : "Room"} — ${total}
+                Add {quantity > 1 ? `${quantity} Rooms` : "Room"} — {fp(total)}
               </button>
             </div>
           </div>
