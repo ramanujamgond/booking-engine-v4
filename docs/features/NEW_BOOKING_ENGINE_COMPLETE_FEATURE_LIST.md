@@ -633,17 +633,22 @@ Route 2: Hotel → Museum → Art Gallery → Hotel (Loop)
 
 **Key Architecture Notes:**
 - Contact model = CRM for B2C guests (NOT auth.prisma User model which is for hotel staff only)
+- Contact is GLOBAL - NOT scoped to any specific property or organization
 - Used across ALL direct sales channels (booking engine, walk-in, phone bookings, etc.)
-- Single source of truth for guest data
+- Single source of truth for guest data across all properties
 - Enables marketing, retention, guest preferences, communication history
 - Linked to Reservation via `customerId` field
+- One Contact can have multiple Reservations at different properties
+- Guest can book at any property with single account
+- Email and phone are globally unique across entire system
 
 ### User Registration & Login
 - ✅ Guest user booking (no registration required) - **Backend: Contact created during booking**
-- ✅ Email/phone identification - **Backend: Contact.email, Contact.phone, Contact.emailHash, Contact.phoneHash**
+- ✅ Email/phone identification - **Backend: Contact.email, Contact.phone, Contact.emailHash, Contact.phoneHash (globally unique)**
 - ✅ OTP-based login - **Backend: OTP sent to Contact.email or Contact.phone**
-- ✅ OTP verification - **Backend: Verify OTP and grant access to booking management**
-- ✅ Returning guest recognition - **Backend: Query Contact by emailHash or phoneHash**
+- ✅ OTP verification - **Backend: Verify OTP and grant access to ALL bookings across ALL properties**
+- ✅ Returning guest recognition - **Backend: Query Contact by emailHash or phoneHash (works across all properties)**
+- ✅ Multi-property access - **Backend: Single login grants access to bookings at any property**
 - ⚠️ Social login (Google, Facebook) - **Future feature for B2C app**
 - ❌ Traditional user registration - **Not implemented (OTP-based approach instead)**
 - ❌ Password management - **Not applicable (OTP-based authentication)**
@@ -849,21 +854,36 @@ Add to existing `Contact` model:
 - `ReservationModificationLog` (reservation.prisma) - Booking change history
 - `ReservationDocument` (reservation.prisma) - Vouchers and invoices
 
+**Account Scope:**
+- Guest account is GLOBAL across all properties and organizations
+- Single login provides access to ALL bookings regardless of property
+- One Contact record can have multiple Reservations at different properties
+- Unified booking history shows reservations from ALL properties
+- Guest can book at Property A today, Property B tomorrow with same account
+
 ### Account Dashboard
 - Account header with user info
 - Sidebar navigation
 - Dashboard overview
 - Quick actions
-- Booking statistics
-- Loyalty points display
+- Booking statistics (across all properties)
+- Loyalty points display (organization-specific)
 - Member status
+- Total properties booked count
+- Total organizations booked count
 
 ### Booking History
-- Upcoming bookings view
-- Completed bookings view
-- Cancelled bookings view
-- Booking history cards
+- Unified view of ALL bookings across ALL properties
+- Upcoming bookings view (all properties)
+- Completed bookings view (all properties)
+- Cancelled bookings view (all properties)
+- Booking history cards with property identification
+- Property name display on each booking card
+- Property location display on each booking card
+- Organization name display (for chain hotels)
 - Booking status filters
+- Property filter (filter by specific property)
+- Organization filter (filter by hotel chain)
 - Booking search
 - Date range filtering
 - Booking details view
@@ -1383,23 +1403,32 @@ Add to existing `Contact` model:
 
 ---
 
-## 20. Chain Hotel Capabilities (Future)
+## 20. Chain Hotel Capabilities
 
 **Backend Models:**
 - `Organization` (core.prisma) - Chain/brand management
 - `Property` (core.prisma) - Multiple properties under one organization
-- Cross-property features (to be added to schema)
+- `Contact` (contacts.prisma) - Global guest profile across all properties
+- `Reservation` (reservation.prisma) - Property-scoped bookings linked to global Contact
 
-### Multi-Property Features
-- Cross-property booking
-- Multi-property search
-- Unified loyalty program
-- Shared guest wallet
-- Cross-property promotions
-- Unified customer profile
-- Chain-wide packages
-- Property comparison
-- Transfer between properties
+**Current Multi-Property Support:**
+- ✅ Unified customer profile (Contact model is global)
+- ✅ Cross-property booking (guest can book at any property with same account)
+- ✅ Unified booking history (view all bookings from all properties in My Account)
+- ✅ Property identification (each booking shows property name and location)
+- ✅ Organization grouping (bookings grouped by hotel chain)
+- ✅ Sequential booking (book Property A today, Property B tomorrow)
+
+**Future Multi-Property Features:**
+- ⏳ Simultaneous multi-property booking (book multiple properties in one transaction)
+- ⏳ Multi-property search (search across all properties in organization)
+- ⏳ Unified loyalty program (points accumulate across all properties in organization)
+- ⏳ Shared guest wallet (credits usable at any property in organization)
+- ⏳ Cross-property promotions (discounts valid across multiple properties)
+- ⏳ Chain-wide packages (packages spanning multiple properties)
+- ⏳ Property comparison (compare rooms/rates across properties)
+- ⏳ Transfer between properties (seamless check-out/check-in coordination)
+- ⏳ Inter-property transportation (shuttle services between properties)
 
 ---
 
