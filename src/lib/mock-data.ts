@@ -449,9 +449,21 @@ export const packages = [
     originalPrice: 5200,
     perNight: 1433,
     image: "https://images.unsplash.com/photo-1439130490301-25e322d88054?w=800&q=80",
-    includes: ["Overwater Bungalow", "Beach Dinner for 2", "Couples Spa", "Sunset Cruise", "Champagne"],
+    gallery: [
+      "https://images.unsplash.com/photo-1439130490301-25e322d88054?w=1200&q=80",
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=1200&q=80",
+      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80",
+    ],
+    includes: ["Overwater Bungalow", "Beach Dinner for 2", "Couples Spa", "Sunset Cruise", "Champagne", "Late Checkout"],
+    excludes: ["Airfare", "Travel Insurance", "Personal Expenses"],
     badge: "Most Popular",
     maxGuests: 2,
+    category: "Romantic",
+    rating: 4.9,
+    reviewCount: 342,
+    bookingCount: 1250,
+    terms: "Free cancellation up to 7 days before arrival. 50% refund for cancellations 3-7 days before. No refund within 3 days of arrival.",
   },
   {
     id: 2,
@@ -464,9 +476,21 @@ export const packages = [
     originalPrice: 8100,
     perNight: 928,
     image: "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=1200&q=80",
+      "https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80",
+      "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=1200&q=80",
+    ],
     includes: ["Garden Villa", "Full Board", "Kids Club Access", "Snorkeling Trip", "Airport Transfer", "Family Photoshoot"],
+    excludes: ["Spa Services", "Premium Beverages", "Excursions not listed"],
     badge: "Best Value",
     maxGuests: 4,
+    category: "Family",
+    rating: 4.8,
+    reviewCount: 289,
+    bookingCount: 980,
+    terms: "Free cancellation up to 14 days before arrival. 50% refund for cancellations 7-14 days before. No refund within 7 days of arrival.",
   },
   {
     id: 3,
@@ -479,9 +503,21 @@ export const packages = [
     originalPrice: 4750,
     perNight: 780,
     image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80",
-    includes: ["Premium Suite", "Daily Spa Treatment", "Yoga Sessions", "Healthy Meal Plan", "Meditation Class"],
+    gallery: [
+      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80",
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80",
+      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=80",
+    ],
+    includes: ["Premium Suite", "Daily Spa Treatment", "Yoga Sessions", "Healthy Meal Plan", "Meditation Class", "Wellness Consultation"],
+    excludes: ["Airfare", "Additional Spa Services", "Alcoholic Beverages"],
     badge: null,
     maxGuests: 2,
+    category: "Wellness",
+    rating: 4.7,
+    reviewCount: 156,
+    bookingCount: 520,
+    terms: "Free cancellation up to 10 days before arrival. 50% refund for cancellations 5-10 days before. No refund within 5 days of arrival.",
   },
   {
     id: 4,
@@ -494,9 +530,129 @@ export const packages = [
     originalPrice: 2800,
     perNight: 550,
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
-    includes: ["Deluxe Ocean View", "Diving Excursion", "Jet Ski Session", "Island Hopping", "Half Board"],
+    gallery: [
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80",
+      "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200&q=80",
+    ],
+    includes: ["Deluxe Ocean View", "Diving Excursion", "Jet Ski Session", "Island Hopping", "Half Board", "Snorkeling Gear"],
+    excludes: ["Airfare", "Full Board Upgrade", "Additional Water Sports"],
     badge: null,
     maxGuests: 2,
+    category: "Adventure",
+    rating: 4.6,
+    reviewCount: 198,
+    bookingCount: 670,
+    terms: "Free cancellation up to 7 days before arrival. 50% refund for cancellations 3-7 days before. No refund within 3 days of arrival.",
+  },
+  {
+    id: 5,
+    name: "Honeymoon Bliss",
+    tagline: "5 nights of unforgettable romance",
+    description: "Presidential Suite with private pool, butler service, romantic experiences, and all-inclusive dining.",
+    nights: 5,
+    roomType: "Presidential Suite",
+    price: 8999,
+    originalPrice: 11500,
+    perNight: 1800,
+    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80",
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80",
+    ],
+    includes: ["Presidential Suite", "Butler Service", "Private Pool", "Beach Dinner", "Couples Spa", "Champagne & Roses", "Airport Transfer", "All Inclusive"],
+    excludes: ["Airfare", "Travel Insurance"],
+    badge: "Luxury",
+    maxGuests: 2,
+    category: "Romantic",
+    rating: 5.0,
+    reviewCount: 89,
+    bookingCount: 245,
+    terms: "Free cancellation up to 14 days before arrival. 50% refund for cancellations 7-14 days before. No refund within 7 days of arrival.",
+  },
+  {
+    id: 6,
+    name: "Dive & Discover",
+    tagline: "6 nights of underwater exploration",
+    description: "Premium Suite with daily diving, PADI certification course, marine biology tour, and full board.",
+    nights: 6,
+    roomType: "Premium Suite",
+    price: 4599,
+    originalPrice: 5800,
+    perNight: 767,
+    image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80",
+      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200&q=80",
+      "https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=1200&q=80",
+    ],
+    includes: ["Premium Suite", "PADI Course", "Daily Diving", "Marine Biology Tour", "Full Board", "Diving Equipment", "Underwater Photography"],
+    excludes: ["Airfare", "Spa Services", "Additional Excursions"],
+    badge: null,
+    maxGuests: 2,
+    category: "Adventure",
+    rating: 4.8,
+    reviewCount: 134,
+    bookingCount: 410,
+    terms: "Free cancellation up to 10 days before arrival. 50% refund for cancellations 5-10 days before. No refund within 5 days of arrival.",
+  },
+  {
+    id: 7,
+    name: "Spa & Serenity",
+    tagline: "4 nights of pure relaxation",
+    description: "Deluxe Ocean View with unlimited spa access, daily treatments, yoga, and healthy gourmet meals.",
+    nights: 4,
+    roomType: "Deluxe Ocean View",
+    price: 2899,
+    originalPrice: 3600,
+    perNight: 725,
+    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80",
+      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=80",
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80",
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80",
+    ],
+    includes: ["Deluxe Ocean View", "Unlimited Spa Access", "Daily Massage", "Yoga Classes", "Healthy Meal Plan", "Meditation Sessions"],
+    excludes: ["Airfare", "Premium Spa Treatments", "Alcoholic Beverages"],
+    badge: null,
+    maxGuests: 2,
+    category: "Wellness",
+    rating: 4.7,
+    reviewCount: 112,
+    bookingCount: 380,
+    terms: "Free cancellation up to 7 days before arrival. 50% refund for cancellations 3-7 days before. No refund within 3 days of arrival.",
+  },
+  {
+    id: 8,
+    name: "Kids Paradise",
+    tagline: "5 nights of family memories",
+    description: "Two Garden Villas with kids club, water park access, family activities, and all-inclusive dining.",
+    nights: 5,
+    roomType: "Garden Villa x2",
+    price: 5299,
+    originalPrice: 6800,
+    perNight: 1060,
+    image: "https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?w=1200&q=80",
+      "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80",
+      "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=1200&q=80",
+    ],
+    includes: ["2 Garden Villas", "Kids Club", "Water Park Access", "Family Activities", "All Inclusive", "Babysitting Service", "Family Photoshoot"],
+    excludes: ["Airfare", "Spa Services", "Premium Excursions"],
+    badge: null,
+    maxGuests: 8,
+    category: "Family",
+    rating: 4.9,
+    reviewCount: 201,
+    bookingCount: 720,
+    terms: "Free cancellation up to 14 days before arrival. 50% refund for cancellations 7-14 days before. No refund within 7 days of arrival.",
   },
 ];
 
@@ -2606,3 +2762,191 @@ export const mockEmergencyContact = {
   phone: "+1 555-0124",
   relationship: "Spouse",
 };
+
+// Security & Privacy Mock Data
+export interface ActiveSession {
+  id: string;
+  device: string;
+  deviceType: "mobile" | "desktop" | "tablet";
+  browser: string;
+  location: string;
+  ipAddress: string;
+  lastActive: string;
+  isCurrent: boolean;
+}
+
+export interface ConnectedAccount {
+  id: string;
+  provider: "google" | "facebook";
+  email: string;
+  connectedAt: string;
+}
+
+export interface SecurityAlert {
+  id: string;
+  type: "failed_login" | "password_change" | "session_logout";
+  message: string;
+  timestamp: string;
+  location: string;
+}
+
+export const mockActiveSessions: ActiveSession[] = [
+  {
+    id: "session-001",
+    device: "Windows PC - Chrome",
+    deviceType: "desktop",
+    browser: "Chrome 120.0",
+    location: "New York, United States",
+    ipAddress: "192.168.1.100",
+    lastActive: "Active now",
+    isCurrent: true,
+  },
+  {
+    id: "session-002",
+    device: "iPhone 15 Pro",
+    deviceType: "mobile",
+    browser: "Safari 17.2",
+    location: "New York, United States",
+    ipAddress: "192.168.1.105",
+    lastActive: "2 hours ago",
+    isCurrent: false,
+  },
+  {
+    id: "session-003",
+    device: "iPad Air",
+    deviceType: "tablet",
+    browser: "Safari 17.1",
+    location: "Brooklyn, United States",
+    ipAddress: "192.168.2.50",
+    lastActive: "Yesterday",
+    isCurrent: false,
+  },
+];
+
+export const mockConnectedAccounts: ConnectedAccount[] = [
+  {
+    id: "acc-001",
+    provider: "google",
+    email: "john.anderson@gmail.com",
+    connectedAt: "Jan 15, 2026",
+  },
+  {
+    id: "acc-002",
+    provider: "facebook",
+    email: "john.anderson@email.com",
+    connectedAt: "Feb 20, 2026",
+  },
+];
+
+export const mockSecurityAlerts: SecurityAlert[] = [
+  {
+    id: "alert-001",
+    type: "session_logout",
+    message: "You were logged out from your iPad device",
+    timestamp: "2 days ago",
+    location: "Brooklyn, NY",
+  },
+  {
+    id: "alert-002",
+    type: "failed_login",
+    message: "Failed login attempt detected",
+    timestamp: "1 week ago",
+    location: "Unknown location",
+  },
+  {
+    id: "alert-003",
+    type: "password_change",
+    message: "Your password was successfully changed",
+    timestamp: "2 weeks ago",
+    location: "New York, NY",
+  },
+];
+
+// Package Reviews Mock Data
+export interface PackageReview {
+  id: string;
+  packageId: number;
+  guestName: string;
+  guestCountry: string;
+  avatar: string;
+  rating: number;
+  date: string;
+  reviewText: string;
+  verifiedBooking: boolean;
+  travelerType: string;
+}
+
+export const packageReviews: PackageReview[] = [
+  {
+    id: "pkg-rev-001",
+    packageId: 1,
+    guestName: "Emily & James",
+    guestCountry: "United States",
+    avatar: "EJ",
+    rating: 5,
+    date: "1 week ago",
+    reviewText: "The Romantic Escape package was absolutely perfect for our anniversary! The overwater bungalow was stunning, and the candlelit beach dinner was magical. Every detail was thoughtfully arranged.",
+    verifiedBooking: true,
+    travelerType: "Couple",
+  },
+  {
+    id: "pkg-rev-002",
+    packageId: 1,
+    guestName: "Sophie L.",
+    guestCountry: "France",
+    avatar: "SL",
+    rating: 5,
+    date: "2 weeks ago",
+    reviewText: "Best honeymoon package ever! The sunset cruise and couples spa were highlights. Staff went above and beyond to make our stay special. Highly recommend!",
+    verifiedBooking: true,
+    travelerType: "Couple",
+  },
+  {
+    id: "pkg-rev-003",
+    packageId: 2,
+    guestName: "The Martinez Family",
+    guestCountry: "Spain",
+    avatar: "MF",
+    rating: 5,
+    date: "3 weeks ago",
+    reviewText: "Family Fun Week exceeded all expectations! Kids loved the club and snorkeling. Garden Villa was spacious and perfect for our family of four. Great value for money!",
+    verifiedBooking: true,
+    travelerType: "Family",
+  },
+  {
+    id: "pkg-rev-004",
+    packageId: 3,
+    guestName: "Anna K.",
+    guestCountry: "Germany",
+    avatar: "AK",
+    rating: 5,
+    date: "1 month ago",
+    reviewText: "The Wellness Retreat was exactly what I needed. Daily spa treatments and yoga sessions were incredible. Left feeling completely rejuvenated!",
+    verifiedBooking: true,
+    travelerType: "Solo",
+  },
+  {
+    id: "pkg-rev-005",
+    packageId: 4,
+    guestName: "Mike & Sarah",
+    guestCountry: "Australia",
+    avatar: "MS",
+    rating: 4,
+    date: "2 weeks ago",
+    reviewText: "Adventure Seeker package was thrilling! Diving and jet ski were amazing. Only wish it was a bit longer. Would definitely book again!",
+    verifiedBooking: true,
+    travelerType: "Couple",
+  },
+  {
+    id: "pkg-rev-006",
+    packageId: 5,
+    guestName: "David & Lisa",
+    guestCountry: "United Kingdom",
+    avatar: "DL",
+    rating: 5,
+    date: "1 week ago",
+    reviewText: "Honeymoon Bliss package was worth every penny! Presidential Suite with private pool was incredible. Butler service was impeccable. Unforgettable experience!",
+    verifiedBooking: true,
+    travelerType: "Couple",
+  },
+];

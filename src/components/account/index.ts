@@ -6,3 +6,4 @@ export { default as AccountSidebar } from "./AccountSidebar";
 export { default as ContactPreferencesPanel } from "./ContactPreferencesPanel";
 export { default as AddressesPanel } from "./AddressesPanel";
 export { default as EmergencyContactPanel } from "./EmergencyContactPanel";
+export { default as SecurityPanel } from "./SecurityPanel";

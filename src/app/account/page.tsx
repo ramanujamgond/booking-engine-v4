@@ -9,28 +9,26 @@ import PreferencesPanel from "@/components/account/PreferencesPanel";
 import ContactPreferencesPanel from "@/components/account/ContactPreferencesPanel";
 import AddressesPanel from "@/components/account/AddressesPanel";
 import EmergencyContactPanel from "@/components/account/EmergencyContactPanel";
-import { mockBookings, mockGuestPreferences, mockGuestProfile, mockContactPreferences, mockAddresses, mockEmergencyContact, mockConfidenceScores } from "@/lib/mock-data";
+import SecurityPanel from "@/components/account/SecurityPanel";
+import { mockBookings, mockGuestPreferences, mockGuestProfile, mockContactPreferences, mockAddresses, mockEmergencyContact, mockConfidenceScores, mockActiveSessions, mockConnectedAccounts, mockSecurityAlerts } from "@/lib/mock-data";
 import { useAuth } from "@/lib/auth-context";
 
 export default function AccountPage() {
   const router = useRouter();
-  const { isAuthenticated, user } = useAuth();
-  const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency">("bookings");
+  const { isAuthenticated, user, isLoading: authLoading } = useAuth();
+  const [activeTab, setActiveTab] = useState<"bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency" | "security">("bookings");
   const [bookingFilter, setBookingFilter] = useState<"all" | "upcoming" | "completed" | "cancelled">("all");
   const [showVoucherToast, setShowVoucherToast] = useState(false);
 
   // Check authentication
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!authLoading && !isAuthenticated) {
       router.push("/login-otp");
-    } else {
-      setIsLoading(false);
     }
-  }, [isAuthenticated, router]);
+  }, [authLoading, isAuthenticated, router]);
 
   // Show loading while checking auth
-  if (isLoading || !isAuthenticated) {
+  if (authLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
@@ -209,6 +207,16 @@ export default function AccountPage() {
                 }`}
               >
                 Emergency
+              </button>
+              <button
+                onClick={() => setActiveTab("security")}
+                className={`flex-1 min-w-[100px] px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  activeTab === "security"
+                    ? "bg-cta text-white"
+                    : "text-text hover:bg-bg"
+                }`}
+              >
+                Security
               </button>
             </div>
           </div>
@@ -449,6 +457,15 @@ export default function AccountPage() {
               {/* Emergency Contact Tab */}
               {activeTab === "emergency" && (
                 <EmergencyContactPanel initialContact={mockEmergencyContact} />
+              )}
+
+              {/* Security & Privacy Tab */}
+              {activeTab === "security" && (
+                <SecurityPanel 
+                  initialSessions={mockActiveSessions}
+                  initialConnectedAccounts={mockConnectedAccounts}
+                  initialAlerts={mockSecurityAlerts}
+                />
               )}
             </motion.div>
           </div>

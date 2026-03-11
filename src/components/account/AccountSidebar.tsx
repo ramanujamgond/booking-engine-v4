@@ -1,11 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
-import { Calendar, User, Settings, LogOut, Bell, MapPin, AlertCircle } from "lucide-react";
+import { Calendar, User, Settings, LogOut, Bell, MapPin, AlertCircle, Shield } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 interface AccountSidebarProps {
-  activeTab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency";
-  onTabChange: (tab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency") => void;
+  activeTab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency" | "security";
+  onTabChange: (tab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency" | "security") => void;
 }
 
 export default function AccountSidebar({ activeTab, onTabChange }: AccountSidebarProps) {
@@ -24,6 +24,7 @@ export default function AccountSidebar({ activeTab, onTabChange }: AccountSideba
     { id: "contact" as const, label: "Contact Preferences", icon: Bell },
     { id: "addresses" as const, label: "Saved Addresses", icon: MapPin },
     { id: "emergency" as const, label: "Emergency Contact", icon: AlertCircle },
+    { id: "security" as const, label: "Security & Privacy", icon: Shield },
   ];
 
   return (

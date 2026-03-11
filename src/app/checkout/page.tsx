@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useBooking } from "@/lib/booking-context";
-import { mealPlans, addOns } from "@/lib/mock-data";
+import { mealPlans, addOns, packages } from "@/lib/mock-data";
 import { ArrowLeft, Shield, Lock, CreditCard, User, Mail, Phone, X, Star, Check, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import AddOnsModal from "@/components/AddOnsModal";
@@ -11,16 +11,22 @@ import PriceBreakdown from "@/components/PriceBreakdown";
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const packageId = searchParams.get("packageId");
   const { state, removeFromCart, nights, cartTotal, toggleAddOn, applyCoupon, removeCoupon, fp } = useBooking();
   const [showAddOns, setShowAddOns] = useState(false);
   const [couponError, setCouponError] = useState("");
+
+  // Get package if packageId is provided
+  const selectedPackage = packageId ? packages.find(p => p.id === parseInt(packageId)) : null;
 
   const addOnTotal = state.selectedAddOns.reduce((sum, id) => {
     const a = addOns.find((x) => x.id === id);
     return sum + (a?.price ?? 0);
   }, 0);
   
-  const subtotal = cartTotal + addOnTotal;
+  // Calculate subtotal based on package or cart
+  const subtotal = selectedPackage ? selectedPackage.price + addOnTotal : cartTotal + addOnTotal;
   
   // Calculate discount
   let discountAmount = 0;
@@ -47,7 +53,7 @@ export default function CheckoutPage() {
     router.push(`/confirmation/${bookingId}`);
   };
 
-  if (state.cart.length === 0) {
+  if (!selectedPackage && state.cart.length === 0) {
     return (
       <div className="min-h-screen bg-bg flex items-center justify-center p-4">
         <div className="text-center">
@@ -64,8 +70,8 @@ export default function CheckoutPage() {
       {/* Top bar */}
       <div className="bg-white border-b border-border-light">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-sm font-medium text-muted hover:text-text transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to rooms
+          <Link href={selectedPackage ? "/packages" : "/"} className="flex items-center gap-2 text-sm font-medium text-muted hover:text-text transition-colors">
+            <ArrowLeft className="w-4 h-4" /> Back to {selectedPackage ? "packages" : "rooms"}
           </Link>
           <div className="flex items-center gap-3 text-[11px] text-muted">
             <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5 text-cta" /> Best Rate</span>
@@ -84,28 +90,58 @@ export default function CheckoutPage() {
             <div className="bg-white rounded-xl border border-border-light p-4">
               <h2 className="text-sm font-semibold mb-3">Your Booking</h2>
               <div className="space-y-2">
-                {state.cart.map((item, i) => {
-                  const meal = mealPlans.find((m) => m.id === item.mealPlanId);
-                  const perNight = item.baseRate + item.mealPlanPrice;
-                  return (
-                    <div key={i} className="flex items-center gap-3 bg-bg rounded-lg p-3">
-                      <img src={item.image} alt={item.roomName} className="w-14 h-14 rounded-lg object-cover shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium">{item.roomName}</p>
-                        <p className="text-[11px] text-muted">
-                          {meal?.name} · {item.adults} adult{item.adults > 1 ? "s" : ""}{item.children > 0 ? `, ${item.children} child${item.children > 1 ? "ren" : ""}` : ""} · {nights} night{nights > 1 ? "s" : ""}
-                        </p>
+                {selectedPackage ? (
+                  // Package booking
+                  <div className="flex items-center gap-3 bg-bg rounded-lg p-3">
+                    <img src={selectedPackage.image} alt={selectedPackage.name} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium">{selectedPackage.name}</p>
+                      <p className="text-[11px] text-muted">
+                        {selectedPackage.roomType} · {selectedPackage.nights} night{selectedPackage.nights > 1 ? "s" : ""} · Up to {selectedPackage.maxGuests} guests
+                      </p>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {selectedPackage.includes.slice(0, 3).map((item) => (
+                          <span key={item} className="inline-flex items-center gap-0.5 text-[9px] bg-white px-1.5 py-0.5 rounded-full text-cta font-medium">
+                            <Check className="w-2 h-2" /> {item}
+                          </span>
+                        ))}
+                        {selectedPackage.includes.length > 3 && (
+                          <span className="inline-flex items-center text-[9px] bg-white px-1.5 py-0.5 rounded-full text-muted font-medium">
+                            +{selectedPackage.includes.length - 3}
+                          </span>
+                        )}
                       </div>
-                      <div className="text-right shrink-0">
-                        <p className="text-sm font-semibold">${perNight * nights}</p>
-                        <p className="text-[10px] text-muted">${perNight}/night</p>
-                      </div>
-                      <button onClick={() => removeFromCart(i)} className="text-muted hover:text-error shrink-0" aria-label="Remove">
-                        <X className="w-4 h-4" />
-                      </button>
                     </div>
-                  );
-                })}
+                    <div className="text-right shrink-0">
+                      <p className="text-sm font-semibold">${selectedPackage.price}</p>
+                      <p className="text-[10px] text-muted">${selectedPackage.perNight}/night</p>
+                    </div>
+                  </div>
+                ) : (
+                  // Room bookings
+                  state.cart.map((item, i) => {
+                    const meal = mealPlans.find((m) => m.id === item.mealPlanId);
+                    const perNight = item.baseRate + item.mealPlanPrice;
+                    return (
+                      <div key={i} className="flex items-center gap-3 bg-bg rounded-lg p-3">
+                        <img src={item.image} alt={item.roomName} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium">{item.roomName}</p>
+                          <p className="text-[11px] text-muted">
+                            {meal?.name} · {item.adults} adult{item.adults > 1 ? "s" : ""}{item.children > 0 ? `, ${item.children} child${item.children > 1 ? "ren" : ""}` : ""} · {nights} night{nights > 1 ? "s" : ""}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <p className="text-sm font-semibold">${perNight * nights}</p>
+                          <p className="text-[10px] text-muted">${perNight}/night</p>
+                        </div>
+                        <button onClick={() => removeFromCart(i)} className="text-muted hover:text-error shrink-0" aria-label="Remove">
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
               </div>
 
               {/* Add-ons trigger */}
@@ -223,24 +259,41 @@ export default function CheckoutPage() {
 
               {/* Price Breakdown */}
               <PriceBreakdown
-                items={[
-                  ...state.cart.map((item, i) => {
-                    const meal = mealPlans.find((m) => m.id === item.mealPlanId);
-                    return {
-                      label: `${item.roomName} (${meal?.shortCode})`,
-                      amount: (item.baseRate + item.mealPlanPrice) * nights,
-                      detail: `${nights} night${nights > 1 ? "s" : ""}`,
-                    };
-                  }),
-                  ...state.selectedAddOns.map((id) => {
-                    const a = addOns.find((x) => x.id === id);
-                    return {
-                      label: a?.name || "",
-                      amount: a?.price || 0,
-                    };
-                  }),
-                ]}
-                nights={nights}
+                items={
+                  selectedPackage
+                    ? [
+                        {
+                          label: selectedPackage.name,
+                          amount: selectedPackage.price,
+                          detail: `${selectedPackage.nights} night${selectedPackage.nights > 1 ? "s" : ""}`,
+                        },
+                        ...state.selectedAddOns.map((id) => {
+                          const a = addOns.find((x) => x.id === id);
+                          return {
+                            label: a?.name || "",
+                            amount: a?.price || 0,
+                          };
+                        }),
+                      ]
+                    : [
+                        ...state.cart.map((item, i) => {
+                          const meal = mealPlans.find((m) => m.id === item.mealPlanId);
+                          return {
+                            label: `${item.roomName} (${meal?.shortCode})`,
+                            amount: (item.baseRate + item.mealPlanPrice) * nights,
+                            detail: `${nights} night${nights > 1 ? "s" : ""}`,
+                          };
+                        }),
+                        ...state.selectedAddOns.map((id) => {
+                          const a = addOns.find((x) => x.id === id);
+                          return {
+                            label: a?.name || "",
+                            amount: a?.price || 0,
+                          };
+                        }),
+                      ]
+                }
+                nights={selectedPackage ? selectedPackage.nights : nights}
                 subtotal={subtotal}
                 discount={discountAmount}
                 discountLabel={state.appliedCoupon ? `${state.appliedCoupon.code} Applied` : undefined}
