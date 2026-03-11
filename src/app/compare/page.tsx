@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ComparisonHeader, ComparisonTable } from "@/components/comparison";
 import { rooms } from "@/lib/mock-data";
 
-export default function ComparePage() {
+function CompareContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedRooms, setSelectedRooms] = useState<typeof rooms>([]);
@@ -87,5 +87,17 @@ export default function ComparePage() {
       </div>
       <Footer />
     </>
+  );
+}
+
+export default function ComparePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-bg flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cta"></div>
+      </div>
+    }>
+      <CompareContent />
+    </Suspense>
   );
 }

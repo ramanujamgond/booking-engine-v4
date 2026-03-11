@@ -4,14 +4,12 @@ import { Menu, X, Globe, Star, ChevronDown, User, DollarSign, LogOut } from "luc
 import Link from "next/link";
 import { useBooking, Currency, currencyConfig } from "@/lib/booking-context";
 import { useAuth } from "@/lib/auth-context";
-import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { currency, setCurrency } = useBooking();
   const { user, isAuthenticated, logout } = useAuth();
-  const router = useRouter();
 
   const handleLogout = () => {
     setShowUserMenu(false);
@@ -37,7 +35,13 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-5 text-xs font-medium">
           <a href="/#rooms" className="hover:text-cta transition-colors">Rooms</a>
           <a href="/packages" className="hover:text-cta transition-colors">Packages</a>
+          <a href="/tours" className="hover:text-cta transition-colors">Tours</a>
           <a href="/experiences" className="hover:text-cta transition-colors">Experiences</a>
+          <a href="/itinerary" className="hover:text-cta transition-colors flex items-center gap-1">
+            <Star className="w-3 h-3" />
+            Plan Your Stay
+          </a>
+          <a href="/add-ons" className="hover:text-cta transition-colors">Add-ons</a>
           <a href="/deals" className="hover:text-cta transition-colors">Deals</a>
         </div>
 
@@ -127,7 +131,13 @@ export default function Navbar() {
         <div className="md:hidden bg-bg border-t border-border-light px-4 py-3 space-y-2">
           <a href="/#rooms" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Rooms</a>
           <a href="/packages" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Packages</a>
+          <a href="/tours" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Tours</a>
           <a href="/experiences" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Experiences</a>
+          <a href="/itinerary" className="block text-sm font-medium py-1.5 flex items-center gap-1.5" onClick={() => setMobileOpen(false)}>
+            <Star className="w-3.5 h-3.5 text-cta" />
+            Plan Your Stay
+          </a>
+          <a href="/add-ons" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Add-ons</a>
           <a href="/deals" className="block text-sm font-medium py-1.5" onClick={() => setMobileOpen(false)}>Deals</a>
           <div className="pt-2 border-t border-border-light">
             <div className="flex items-center gap-2">

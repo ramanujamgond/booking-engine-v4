@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { BookingProvider } from "@/lib/booking-context";
 import { AuthProvider } from "@/lib/auth-context";
+import { CartProvider } from "@/lib/cart-context";
+import { ItineraryProvider } from "@/lib/itinerary-context";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import RoomConfigModal from "@/components/RoomConfigModal";
 import "./globals.css";
@@ -21,9 +23,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <AuthProvider>
           <BookingProvider>
-            {children}
-            <RoomConfigModal />
-            <ThemeSwitcher />
+            <CartProvider>
+              <ItineraryProvider>
+                {children}
+                <RoomConfigModal />
+                <ThemeSwitcher />
+              </ItineraryProvider>
+            </CartProvider>
           </BookingProvider>
         </AuthProvider>
       </body>

@@ -4,12 +4,14 @@ import { motion } from "framer-motion";
 import { experiences } from "@/lib/mock-data";
 import { Clock, DollarSign, ArrowLeft, ArrowRight, Filter } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const categories = ["All", "Adventure", "Wellness", "Dining"];
 
 export default function ExperiencesPage() {
+  const router = useRouter();
   const [filter, setFilter] = useState("All");
   const filtered = filter === "All" ? experiences : experiences.filter((e) => e.category === filter);
 
@@ -48,9 +50,10 @@ export default function ExperiencesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.4 }}
-                className={`bg-white rounded-xl overflow-hidden shadow-sm transition-all flex flex-col ${
+                className={`bg-white rounded-xl overflow-hidden shadow-sm transition-all flex flex-col cursor-pointer ${
                   soldOut ? "opacity-60 grayscale" : "hover:shadow-md"
                 }`}
+                onClick={() => !soldOut && router.push(`/experiences/${exp.id}`)}
               >
                 <div className="relative h-40 overflow-hidden">
                   <img src={exp.image} alt={exp.name} className="w-full h-full object-cover" />
@@ -83,14 +86,14 @@ export default function ExperiencesPage() {
                       <span className="text-lg font-semibold">${exp.price}</span>
                       <span className="text-[10px] text-muted ml-1">/{exp.per}</span>
                     </div>
-                    <button disabled={soldOut}
-                      className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors ${
-                        soldOut
-                          ? "bg-muted/20 text-muted cursor-not-allowed"
-                          : "bg-cta text-white hover:bg-cta-hover"
-                      }`}>
-                      {soldOut ? "Sold Out" : <>Book <ArrowRight className="w-3.5 h-3.5" /></>}
-                    </button>
+                    {!soldOut && (
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-cta">
+                        View Details <ArrowRight className="w-3.5 h-3.5" />
+                      </div>
+                    )}
+                    {soldOut && (
+                      <div className="text-xs font-semibold text-muted">Sold Out</div>
+                    )}
                   </div>
                 </div>
               </motion.div>

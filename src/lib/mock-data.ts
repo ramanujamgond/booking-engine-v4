@@ -406,13 +406,351 @@ export const detailedReviews: DetailedReview[] = [
   },
 ];
 
-export const addOns = [
-  { id: 1, name: "Romantic Dinner on the Beach", price: 150, per: "couple", icon: "heart", popular: true, image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80", description: "A candlelit dinner for two on the white sand beach with a curated 5-course menu and champagne." },
-  { id: 2, name: "Sunset Dolphin Cruise", price: 85, per: "person", icon: "ship", popular: true, image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80", description: "Sail into the sunset on a private catamaran and watch dolphins play in the Indian Ocean." },
-  { id: 3, name: "Couples Spa Package", price: 200, per: "couple", icon: "sparkles", popular: false, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80", description: "90-minute couples massage with aromatherapy, followed by a private jacuzzi session." },
-  { id: 4, name: "Snorkeling Adventure", price: 65, per: "person", icon: "fish", popular: false, image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=600&q=80", description: "Guided snorkeling trip to the house reef with equipment provided. Spot turtles and rays." },
-  { id: 5, name: "Airport Speedboat Transfer", price: 120, per: "trip", icon: "plane", popular: true, image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80", description: "Private speedboat transfer from Velana International Airport directly to the resort." },
-  { id: 6, name: "Private Photography Session", price: 250, per: "session", icon: "camera", popular: false, image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80", description: "1-hour professional photoshoot at the most scenic spots around the resort." },
+export interface AddOnService {
+  id: number;
+  name: string;
+  price: number;
+  per: string;
+  icon: string;
+  popular: boolean;
+  image: string;
+  description: string;
+  category: "Dining" | "Spa" | "Transportation" | "Activities";
+  duration: string;
+  available: boolean;
+  maxQuantity: number;
+  included: string[];
+  requirements?: string;
+}
+
+export const addOns: AddOnService[] = [
+  // Dining
+  { 
+    id: 1, 
+    name: "Romantic Dinner on the Beach", 
+    price: 150, 
+    per: "couple", 
+    icon: "heart", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80", 
+    description: "A candlelit dinner for two on the white sand beach with a curated 5-course menu and champagne.",
+    category: "Dining",
+    duration: "2.5 hours",
+    available: true,
+    maxQuantity: 5,
+    included: ["5-course menu", "Champagne bottle", "Private setup", "Dedicated server"],
+    requirements: "Please inform us of any dietary restrictions 24 hours in advance"
+  },
+  { 
+    id: 2, 
+    name: "Underwater Restaurant Experience", 
+    price: 350, 
+    per: "person", 
+    icon: "utensils", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80", 
+    description: "Dine 5 meters below sea level with 360-degree ocean views. 6-course tasting menu by our Michelin-trained chef.",
+    category: "Dining",
+    duration: "2.5 hours",
+    available: true,
+    maxQuantity: 10,
+    included: ["6-course tasting menu", "Welcome champagne", "Souvenir photo"],
+    requirements: "Smart casual dress code. Children 8+ welcome"
+  },
+  { 
+    id: 3, 
+    name: "Private Chef Experience", 
+    price: 400, 
+    per: "group", 
+    icon: "chef-hat", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80", 
+    description: "Personal chef prepares a custom menu in your villa. Choose from Maldivian, Asian, or Mediterranean cuisine.",
+    category: "Dining",
+    duration: "3 hours",
+    available: true,
+    maxQuantity: 3,
+    included: ["Personal chef", "Custom menu", "All ingredients", "Setup & cleanup"],
+    requirements: "Book 48 hours in advance. Serves up to 6 people"
+  },
+  { 
+    id: 4, 
+    name: "Champagne Breakfast in Bed", 
+    price: 80, 
+    per: "couple", 
+    icon: "coffee", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&q=80", 
+    description: "Start your day with a luxurious breakfast served in your villa with champagne and fresh tropical fruits.",
+    category: "Dining",
+    duration: "1 hour",
+    available: true,
+    maxQuantity: 10,
+    included: ["Continental breakfast", "Champagne", "Fresh juice", "Tropical fruits"],
+    requirements: "Order by 8 PM the night before"
+  },
+  { 
+    id: 5, 
+    name: "Sunset BBQ on Private Island", 
+    price: 500, 
+    per: "group", 
+    icon: "flame", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80", 
+    description: "Exclusive BBQ dinner on a private sandbank with fresh seafood, grilled meats, and sunset views.",
+    category: "Dining",
+    duration: "3 hours",
+    available: true,
+    maxQuantity: 2,
+    included: ["Private island setup", "BBQ dinner", "Boat transfer", "Drinks package"],
+    requirements: "Weather dependent. Serves up to 8 people"
+  },
+
+  // Spa
+  { 
+    id: 6, 
+    name: "Couples Spa Package", 
+    price: 200, 
+    per: "couple", 
+    icon: "sparkles", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80", 
+    description: "90-minute couples massage with aromatherapy, followed by a private jacuzzi session.",
+    category: "Spa",
+    duration: "2 hours",
+    available: true,
+    maxQuantity: 5,
+    included: ["90-min massage", "Aromatherapy", "Private jacuzzi", "Herbal tea"],
+    requirements: "Book 24 hours in advance"
+  },
+  { 
+    id: 7, 
+    name: "Overwater Spa Treatment", 
+    price: 180, 
+    per: "person", 
+    icon: "lotus", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80", 
+    description: "Signature massage in our overwater spa pavilion with ocean views and sound of waves.",
+    category: "Spa",
+    duration: "90 minutes",
+    available: true,
+    maxQuantity: 8,
+    included: ["90-min massage", "Ocean view pavilion", "Essential oils", "Refreshments"],
+    requirements: "Arrive 15 minutes early"
+  },
+  { 
+    id: 8, 
+    name: "Sunrise Yoga & Meditation", 
+    price: 45, 
+    per: "person", 
+    icon: "sun", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80", 
+    description: "Beachfront yoga session at sunrise with certified instructor. All levels welcome.",
+    category: "Spa",
+    duration: "1 hour",
+    available: true,
+    maxQuantity: 15,
+    included: ["Yoga mat", "Props", "Herbal tea", "Towel"],
+    requirements: "Wear comfortable clothing"
+  },
+  { 
+    id: 9, 
+    name: "Ayurvedic Wellness Package", 
+    price: 320, 
+    per: "person", 
+    icon: "leaf", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&q=80", 
+    description: "Traditional Ayurvedic treatment including consultation, massage, and herbal therapy.",
+    category: "Spa",
+    duration: "3 hours",
+    available: true,
+    maxQuantity: 4,
+    included: ["Consultation", "Abhyanga massage", "Herbal therapy", "Wellness tea"],
+    requirements: "Consultation required. Book 48 hours in advance"
+  },
+  { 
+    id: 10, 
+    name: "Facial & Body Scrub", 
+    price: 150, 
+    per: "person", 
+    icon: "droplet", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80", 
+    description: "Rejuvenating facial and full-body scrub using natural ingredients and essential oils.",
+    category: "Spa",
+    duration: "90 minutes",
+    available: true,
+    maxQuantity: 6,
+    included: ["Facial treatment", "Body scrub", "Moisturizer", "Refreshments"],
+    requirements: "Suitable for all skin types"
+  },
+
+  // Transportation
+  { 
+    id: 11, 
+    name: "Airport Speedboat Transfer", 
+    price: 120, 
+    per: "trip", 
+    icon: "plane", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80", 
+    description: "Private speedboat transfer from Velana International Airport directly to the resort.",
+    category: "Transportation",
+    duration: "25 minutes",
+    available: true,
+    maxQuantity: 10,
+    included: ["Private speedboat", "Captain & crew", "Life jackets", "Luggage handling"],
+    requirements: "Provide flight details 24 hours in advance"
+  },
+  { 
+    id: 12, 
+    name: "Seaplane Transfer", 
+    price: 350, 
+    per: "person", 
+    icon: "plane-departure", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=600&q=80", 
+    description: "Scenic seaplane transfer with aerial views of the Maldivian atolls.",
+    category: "Transportation",
+    duration: "45 minutes",
+    available: true,
+    maxQuantity: 8,
+    included: ["Seaplane flight", "Aerial views", "Luggage allowance 20kg", "Refreshments"],
+    requirements: "Daylight hours only. Weight restrictions apply"
+  },
+  { 
+    id: 13, 
+    name: "Private Yacht Charter", 
+    price: 800, 
+    per: "day", 
+    icon: "anchor", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=600&q=80", 
+    description: "Full-day private yacht charter with captain and crew. Explore nearby islands and reefs.",
+    category: "Transportation",
+    duration: "8 hours",
+    available: true,
+    maxQuantity: 2,
+    included: ["Private yacht", "Captain & crew", "Snorkel gear", "Lunch & drinks"],
+    requirements: "Book 72 hours in advance. Up to 12 guests"
+  },
+  { 
+    id: 14, 
+    name: "Island Hopping Tour", 
+    price: 220, 
+    per: "person", 
+    icon: "map", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80", 
+    description: "Visit 3 local islands, experience Maldivian culture, and enjoy a beach BBQ lunch.",
+    category: "Transportation",
+    duration: "Full day",
+    available: true,
+    maxQuantity: 15,
+    included: ["Boat transfers", "Island tours", "BBQ lunch", "Guide"],
+    requirements: "Modest dress for island visits"
+  },
+
+  // Activities
+  { 
+    id: 15, 
+    name: "Sunset Dolphin Cruise", 
+    price: 85, 
+    per: "person", 
+    icon: "ship", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80", 
+    description: "Sail into the sunset on a private catamaran and watch dolphins play in the Indian Ocean.",
+    category: "Activities",
+    duration: "2 hours",
+    available: true,
+    maxQuantity: 20,
+    included: ["Catamaran cruise", "Dolphin watching", "Drinks", "Snacks"],
+    requirements: "Weather dependent"
+  },
+  { 
+    id: 16, 
+    name: "Snorkeling Adventure", 
+    price: 65, 
+    per: "person", 
+    icon: "fish", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=600&q=80", 
+    description: "Guided snorkeling trip to the house reef with equipment provided. Spot turtles and rays.",
+    category: "Activities",
+    duration: "1.5 hours",
+    available: true,
+    maxQuantity: 12,
+    included: ["Snorkel gear", "Life jacket", "Guide", "Underwater photos"],
+    requirements: "Basic swimming ability required"
+  },
+  { 
+    id: 17, 
+    name: "Scuba Diving Experience", 
+    price: 150, 
+    per: "person", 
+    icon: "waves", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80", 
+    description: "Discover scuba diving with a certified instructor. No experience needed.",
+    category: "Activities",
+    duration: "3 hours",
+    available: true,
+    maxQuantity: 6,
+    included: ["All equipment", "Instructor", "Boat transfer", "Certificate"],
+    requirements: "Medical form required. Age 10+"
+  },
+  { 
+    id: 18, 
+    name: "Private Photography Session", 
+    price: 250, 
+    per: "session", 
+    icon: "camera", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80", 
+    description: "1-hour professional photoshoot at the most scenic spots around the resort.",
+    category: "Activities",
+    duration: "1 hour",
+    available: true,
+    maxQuantity: 5,
+    included: ["Professional photographer", "50+ edited photos", "Online gallery", "Print rights"],
+    requirements: "Book 48 hours in advance"
+  },
+  { 
+    id: 19, 
+    name: "Jet Ski Adventure", 
+    price: 120, 
+    per: "person", 
+    icon: "zap", 
+    popular: true, 
+    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80", 
+    description: "Thrilling jet ski ride around the lagoon with safety briefing and equipment.",
+    category: "Activities",
+    duration: "30 minutes",
+    available: true,
+    maxQuantity: 8,
+    included: ["Jet ski rental", "Safety gear", "Briefing", "Guide"],
+    requirements: "Age 16+. Valid ID required"
+  },
+  { 
+    id: 20, 
+    name: "Fishing Trip", 
+    price: 95, 
+    per: "person", 
+    icon: "anchor", 
+    popular: false, 
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80", 
+    description: "Traditional Maldivian fishing experience at sunset. Catch your dinner!",
+    category: "Activities",
+    duration: "2 hours",
+    available: true,
+    maxQuantity: 10,
+    included: ["Fishing gear", "Bait", "Boat", "Guide", "Fish preparation"],
+    requirements: "Suitable for all ages"
+  },
 ];
 
 export const calendarRates: Record<string, { rate: number; available: boolean; special?: string }> = {};
@@ -656,78 +994,1079 @@ export const packages = [
   },
 ];
 
-export const experiences = [
+// ============================================
+// TOUR PACKAGES (Multi-day destination experiences)
+// ============================================
+
+export interface TourPackage {
+  id: number;
+  name: string;
+  tagline: string;
+  description: string;
+  duration: string; // e.g., "5 Days / 4 Nights"
+  days: number;
+  nights: number;
+  theme: 'Adventure' | 'Cultural' | 'Pilgrimage' | 'Romantic' | 'Family' | 'Wellness' | 'Wildlife' | 'Beach';
+  difficulty: 'Easy' | 'Moderate' | 'Challenging';
+  pricePerPerson: number;
+  originalPrice: number;
+  groupDiscounts: {
+    solo: number; // surcharge
+    couple: number; // base price
+    smallGroup: number; // 3-4 persons discount %
+    group: number; // 5-8 persons discount %
+    largeGroup: number; // 9+ persons discount %
+  };
+  childPrice: number; // with bed
+  infantPrice: number; // 0-2 years
+  image: string;
+  gallery: string[];
+  highlights: string[];
+  inclusions: string[];
+  exclusions: string[];
+  itinerary: {
+    day: number;
+    title: string;
+    description: string;
+    activities: {
+      time: string;
+      activity: string;
+      duration: string;
+      description: string;
+      optional?: boolean;
+      additionalCost?: number;
+    }[];
+    meals: {
+      breakfast: boolean;
+      lunch: boolean;
+      dinner: boolean;
+    };
+    accommodation: {
+      hotelName: string;
+      hotelCategory: string;
+      roomType: string;
+      location: string;
+      amenities?: string[];
+      images?: string[];
+    } | null;
+    distanceTraveled?: string;
+    placesVisited?: string[];
+  }[];
+  accommodation: {
+    hotels: string[];
+    category: string;
+    roomTypes: string[];
+    upgradeAvailable: boolean;
+    hotelDetails?: {
+      name: string;
+      category: string;
+      location: string;
+      amenities: string[];
+      images: string[];
+      distanceFromAttraction?: string;
+    }[];
+  };
+  transportation: {
+    type: string;
+    acAvailable: boolean;
+    pickupLocations: string[];
+    dropLocations: string[];
+    vehicleDetails?: {
+      type: string;
+      capacity: string;
+      features: string[];
+    };
+  };
+  meals: {
+    totalBreakfast: number;
+    totalLunch: number;
+    totalDinner: number;
+    mealTypes: string[];
+    dietaryOptions: string[];
+    sampleMenu?: {
+      day: number;
+      meal: string;
+      items: string[];
+    }[];
+  };
+  guide: {
+    included: boolean;
+    languages: string[];
+    type: 'Private' | 'Shared';
+    guideDetails?: {
+      name?: string;
+      experience?: string;
+      specialization?: string;
+      bio?: string;
+    };
+  };
+  departureDates: string[];
+  availableSeats: number;
+  minGroupSize: number;
+  maxGroupSize: number;
+  rating: number;
+  reviewCount: number;
+  bookingCount: number;
+  badge: string | null;
+  bestTimeToVisit: string;
+  idealFor: string[];
+  minAge: number;
+  cancellationPolicy: string;
+  departureCity: string;
+  destination: string;
+  destinationsVisited?: string[]; // List of all cities/places covered
+  totalDistance?: string; // Total distance covered in the tour
+  physicalFitnessRequired?: string;
+  whatMakesSpecial?: string[]; // Unique selling points
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
+  reviews?: {
+    id: number;
+    userName: string;
+    userPhoto?: string;
+    rating: number;
+    date: string;
+    travelType: 'Solo' | 'Couple' | 'Family' | 'Friends';
+    verified: boolean;
+    title: string;
+    comment: string;
+    helpful: number;
+    photos?: string[];
+    categoryRatings?: {
+      itinerary: number;
+      accommodation: number;
+      food: number;
+      transportation: number;
+      guide: number;
+      valueForMoney: number;
+    };
+  }[];
+  customizationOptions?: {
+    hotelUpgrade: {
+      available: boolean;
+      from: string;
+      to: string;
+      additionalCost: number;
+    };
+    extraNights: {
+      available: boolean;
+      pricePerNight: number;
+    };
+    privateGuide: {
+      available: boolean;
+      additionalCost: number;
+    };
+    flightInclusion: {
+      available: boolean;
+      estimatedCost: number;
+    };
+  };
+}
+
+export const tourPackages: TourPackage[] = [
+  {
+    id: 1,
+    name: "Maldives Island Paradise",
+    tagline: "5 Days of tropical bliss with island hopping",
+    description: "Experience the ultimate Maldivian adventure with pristine beaches, crystal-clear waters, and unforgettable underwater experiences. This carefully curated tour takes you through multiple islands, offering a perfect blend of relaxation and adventure.",
+    duration: "5 Days / 4 Nights",
+    days: 5,
+    nights: 4,
+    theme: 'Beach',
+    difficulty: 'Easy',
+    pricePerPerson: 2499,
+    originalPrice: 3200,
+    groupDiscounts: {
+      solo: 500,
+      couple: 0,
+      smallGroup: 10,
+      group: 15,
+      largeGroup: 20,
+    },
+    childPrice: 1499,
+    infantPrice: 299,
+    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80",
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=80",
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=1200&q=80",
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80",
+      "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200&q=80",
+      "https://images.unsplash.com/photo-1590523278191-995cbcda646b?w=1200&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
+    ],
+    highlights: [
+      "Visit 3 stunning islands with unique characteristics",
+      "Snorkeling at world-famous coral reefs",
+      "Sunset dolphin cruise",
+      "Traditional Maldivian cultural experience",
+      "Water sports activities included",
+      "Beachfront accommodation on all islands",
+    ],
+    inclusions: [
+      "4 nights accommodation in 4-star beach resorts",
+      "Daily breakfast, 3 lunches, 3 dinners",
+      "Speedboat transfers between islands",
+      "Snorkeling equipment and guided tour",
+      "Sunset dolphin watching cruise",
+      "Island hopping tour",
+      "Water sports (kayaking, paddleboarding)",
+      "Cultural village visit",
+      "Professional tour guide",
+      "All entry fees and permits",
+    ],
+    exclusions: [
+      "International flights to/from Maldives",
+      "Travel insurance",
+      "Scuba diving (available as add-on)",
+      "Alcoholic beverages",
+      "Personal expenses and tips",
+      "Spa treatments",
+      "Optional activities not mentioned",
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: "Arrival & Malé City Tour",
+        description: "Welcome to the Maldives! Upon arrival at Velana International Airport, meet your guide and transfer to your hotel in Malé. After check-in and refreshments, embark on a guided city tour.",
+        activities: [
+          {
+            time: "14:00",
+            activity: "Airport Pickup & Hotel Check-in",
+            duration: "1 hour",
+            description: "Meet and greet at airport, transfer to hotel in Malé city",
+          },
+          {
+            time: "16:00",
+            activity: "Malé City Tour",
+            duration: "2 hours",
+            description: "Visit Grand Friday Mosque, Sultan Park, Fish Market, and local bazaars",
+          },
+          {
+            time: "19:00",
+            activity: "Welcome Dinner",
+            duration: "1.5 hours",
+            description: "Traditional Maldivian cuisine at beachfront restaurant",
+          },
+        ],
+        meals: { breakfast: false, lunch: false, dinner: true },
+        accommodation: {
+          hotelName: "Malé Beach Hotel",
+          hotelCategory: "4-Star",
+          roomType: "Deluxe Ocean View",
+          location: "Malé City",
+        },
+        distanceTraveled: "Airport to Hotel: 15 km",
+      },
+      {
+        day: 2,
+        title: "Island Hopping & Snorkeling Adventure",
+        description: "After breakfast, take a speedboat to explore nearby local islands. Experience authentic Maldivian culture, pristine beaches, and incredible snorkeling spots.",
+        activities: [
+          {
+            time: "09:00",
+            activity: "Speedboat to Local Islands",
+            duration: "1 hour",
+            description: "Scenic speedboat ride through turquoise waters",
+          },
+          {
+            time: "10:30",
+            activity: "Snorkeling at Coral Reef",
+            duration: "2 hours",
+            description: "Guided snorkeling with tropical fish, sea turtles, and vibrant corals",
+          },
+          {
+            time: "13:00",
+            activity: "Beach BBQ Lunch",
+            duration: "1.5 hours",
+            description: "Fresh seafood BBQ on a pristine sandbank",
+          },
+          {
+            time: "15:00",
+            activity: "Local Island Village Tour",
+            duration: "2 hours",
+            description: "Visit traditional Maldivian village, meet locals, see handicrafts",
+          },
+          {
+            time: "18:00",
+            activity: "Sunset Beach Time",
+            duration: "1 hour",
+            description: "Relax on the beach and watch the spectacular sunset",
+          },
+        ],
+        meals: { breakfast: true, lunch: true, dinner: true },
+        accommodation: {
+          hotelName: "Island Paradise Resort",
+          hotelCategory: "4-Star",
+          roomType: "Beach Villa",
+          location: "Maafushi Island",
+        },
+        distanceTraveled: "Malé to Maafushi: 27 km by speedboat",
+      },
+      {
+        day: 3,
+        title: "Water Sports & Dolphin Cruise",
+        description: "Enjoy a full day of water activities including kayaking, paddleboarding, and an unforgettable sunset dolphin watching cruise.",
+        activities: [
+          {
+            time: "09:00",
+            activity: "Water Sports Session",
+            duration: "3 hours",
+            description: "Kayaking, stand-up paddleboarding, and beach volleyball",
+          },
+          {
+            time: "13:00",
+            activity: "Lunch at Resort",
+            duration: "1 hour",
+            description: "International buffet with ocean views",
+          },
+          {
+            time: "14:30",
+            activity: "Free Time / Optional Activities",
+            duration: "2.5 hours",
+            description: "Relax at the beach, spa treatments (extra cost), or explore the island",
+          },
+          {
+            time: "17:00",
+            activity: "Sunset Dolphin Cruise",
+            duration: "2 hours",
+            description: "Traditional dhoni boat cruise to spot wild dolphins at sunset",
+          },
+          {
+            time: "20:00",
+            activity: "Seafood Dinner",
+            duration: "1.5 hours",
+            description: "Fresh catch of the day at beachfront restaurant",
+          },
+        ],
+        meals: { breakfast: true, lunch: true, dinner: true },
+        accommodation: {
+          hotelName: "Island Paradise Resort",
+          hotelCategory: "4-Star",
+          roomType: "Beach Villa",
+          location: "Maafushi Island",
+        },
+      },
+      {
+        day: 4,
+        title: "Sandbank Picnic & Cultural Experience",
+        description: "Visit a pristine sandbank for a private picnic, followed by a cultural evening with traditional Bodu Beru performance.",
+        activities: [
+          {
+            time: "10:00",
+            activity: "Sandbank Excursion",
+            duration: "3 hours",
+            description: "Private sandbank visit with swimming, sunbathing, and photo opportunities",
+          },
+          {
+            time: "13:00",
+            activity: "Picnic Lunch on Sandbank",
+            duration: "1 hour",
+            description: "Gourmet picnic basket with tropical fruits and refreshments",
+          },
+          {
+            time: "15:00",
+            activity: "Return & Free Time",
+            duration: "2 hours",
+            description: "Relax at resort or explore local shops",
+          },
+          {
+            time: "18:00",
+            activity: "Traditional Bodu Beru Performance",
+            duration: "1 hour",
+            description: "Experience authentic Maldivian drumming and dance",
+          },
+          {
+            time: "19:30",
+            activity: "Farewell Dinner",
+            duration: "1.5 hours",
+            description: "Special farewell dinner with live music",
+          },
+        ],
+        meals: { breakfast: true, lunch: true, dinner: true },
+        accommodation: {
+          hotelName: "Island Paradise Resort",
+          hotelCategory: "4-Star",
+          roomType: "Beach Villa",
+          location: "Maafushi Island",
+        },
+      },
+      {
+        day: 5,
+        title: "Departure",
+        description: "After breakfast, check out and transfer to the airport for your onward journey. Take home unforgettable memories of the Maldives!",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Breakfast & Check-out",
+            duration: "1 hour",
+            description: "Final breakfast at resort",
+          },
+          {
+            time: "10:00",
+            activity: "Speedboat Transfer to Airport",
+            duration: "1.5 hours",
+            description: "Scenic transfer back to Velana International Airport",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: false },
+        accommodation: null,
+        distanceTraveled: "Maafushi to Airport: 27 km by speedboat",
+      },
+    ],
+    accommodation: {
+      hotels: ["Malé Beach Hotel", "Island Paradise Resort"],
+      category: "4-Star Beach Resorts",
+      roomTypes: ["Deluxe Ocean View", "Beach Villa"],
+      upgradeAvailable: true,
+    },
+    transportation: {
+      type: "Speedboat",
+      acAvailable: false,
+      pickupLocations: ["Velana International Airport", "Malé City Hotels"],
+      dropLocations: ["Velana International Airport"],
+    },
+    meals: {
+      totalBreakfast: 4,
+      totalLunch: 3,
+      totalDinner: 4,
+      mealTypes: ["Buffet", "À la carte", "BBQ", "Picnic"],
+      dietaryOptions: ["Vegetarian", "Vegan", "Halal", "Gluten-free"],
+    },
+    guide: {
+      included: true,
+      languages: ["English", "Hindi", "Arabic"],
+      type: 'Shared',
+    },
+    departureDates: [
+      "2026-04-15",
+      "2026-04-22",
+      "2026-04-29",
+      "2026-05-06",
+      "2026-05-13",
+      "2026-05-20",
+      "2026-05-27",
+      "2026-06-03",
+    ],
+    availableSeats: 12,
+    minGroupSize: 2,
+    maxGroupSize: 20,
+    rating: 4.8,
+    reviewCount: 342,
+    bookingCount: 1250,
+    badge: "Most Popular",
+    bestTimeToVisit: "November to April (dry season)",
+    idealFor: ["Couples", "Families", "Friends", "Honeymooners"],
+    minAge: 5,
+    cancellationPolicy: "Free cancellation up to 14 days before departure. 50% refund for 7-14 days. No refund within 7 days.",
+    departureCity: "Malé",
+    destination: "Maldives Islands",
+  },
+  {
+    id: 2,
+    name: "Kerala Backwaters & Hill Stations",
+    tagline: "7 Days exploring God's Own Country",
+    description: "Discover the enchanting beauty of Kerala with its serene backwaters, lush tea plantations, and misty hill stations. This comprehensive tour covers the best of Kerala's natural and cultural heritage, from the historic streets of Fort Kochi to the tranquil houseboats of Alleppey.",
+    duration: "7 Days / 6 Nights",
+    days: 7,
+    nights: 6,
+    theme: 'Cultural',
+    difficulty: 'Easy',
+    pricePerPerson: 1899,
+    originalPrice: 2500,
+    groupDiscounts: {
+      solo: 400,
+      couple: 0,
+      smallGroup: 12,
+      group: 18,
+      largeGroup: 25,
+    },
+    childPrice: 999,
+    infantPrice: 199,
+    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200&q=80",
+      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=1200&q=80",
+      "https://images.unsplash.com/photo-1588409002681-9d6d5139b0f7?w=1200&q=80",
+      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&q=80",
+      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1200&q=80",
+      "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=80",
+      "https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=1200&q=80",
+      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=80",
+    ],
+    highlights: [
+      "Houseboat cruise in Alleppey backwaters",
+      "Tea plantation tour in Munnar",
+      "Kathakali dance performance",
+      "Ayurvedic spa experience",
+      "Wildlife safari at Periyar",
+      "Fort Kochi heritage walk",
+    ],
+    inclusions: [
+      "6 nights accommodation (4-star hotels + houseboat)",
+      "Daily breakfast and 4 dinners",
+      "AC vehicle for all transfers and sightseeing",
+      "Houseboat cruise with meals",
+      "All entry fees and permits",
+      "Professional English-speaking guide",
+      "Kathakali performance tickets",
+      "Tea plantation guided tour",
+      "Ayurvedic massage session",
+    ],
+    exclusions: [
+      "Flights to/from Kerala",
+      "Lunch on most days",
+      "Travel insurance",
+      "Camera fees at monuments",
+      "Personal expenses",
+      "Tips and gratuities",
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: "Arrival in Kochi",
+        description: "Arrive at Cochin International Airport and transfer to your hotel. Evening at leisure to explore the local markets.",
+        activities: [
+          {
+            time: "Flexible",
+            activity: "Airport Pickup",
+            duration: "1 hour",
+            description: "Meet and greet, transfer to hotel in Fort Kochi",
+          },
+          {
+            time: "Evening",
+            activity: "Fort Kochi Walk (Optional)",
+            duration: "2 hours",
+            description: "Explore Chinese fishing nets, spice markets, and colonial architecture",
+          },
+        ],
+        meals: { breakfast: false, lunch: false, dinner: false },
+        accommodation: {
+          hotelName: "Fort Heritage Hotel",
+          hotelCategory: "4-Star Heritage",
+          roomType: "Deluxe Room",
+          location: "Fort Kochi",
+        },
+      },
+      {
+        day: 2,
+        title: "Kochi Sightseeing & Kathakali",
+        description: "Full day exploring Kochi's rich history and culture, ending with a traditional Kathakali dance performance.",
+        activities: [
+          {
+            time: "09:00",
+            activity: "Fort Kochi Heritage Tour",
+            duration: "3 hours",
+            description: "Visit St. Francis Church, Dutch Palace, Jewish Synagogue, and Chinese fishing nets",
+          },
+          {
+            time: "14:00",
+            activity: "Spice Market Visit",
+            duration: "1 hour",
+            description: "Explore aromatic spice markets and learn about Kerala's spice trade",
+          },
+          {
+            time: "18:00",
+            activity: "Kathakali Performance",
+            duration: "1.5 hours",
+            description: "Watch traditional Kathakali dance-drama with elaborate costumes and makeup",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: true },
+        accommodation: {
+          hotelName: "Fort Heritage Hotel",
+          hotelCategory: "4-Star Heritage",
+          roomType: "Deluxe Room",
+          location: "Fort Kochi",
+        },
+        distanceTraveled: "City tour: 25 km",
+      },
+      {
+        day: 3,
+        title: "Kochi to Munnar",
+        description: "Scenic drive to Munnar through winding roads, waterfalls, and tea estates. En route visit Cheeyappara and Valara waterfalls.",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Drive to Munnar",
+            duration: "4 hours",
+            description: "Scenic mountain drive with photo stops at waterfalls",
+          },
+          {
+            time: "14:00",
+            activity: "Check-in & Lunch",
+            duration: "2 hours",
+            description: "Arrive at Munnar, check-in to hill resort",
+          },
+          {
+            time: "16:00",
+            activity: "Tea Museum Visit",
+            duration: "1.5 hours",
+            description: "Learn about tea processing and history of Munnar's tea industry",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: true },
+        accommodation: {
+          hotelName: "Munnar Tea Country Resort",
+          hotelCategory: "4-Star Hill Resort",
+          roomType: "Valley View Room",
+          location: "Munnar",
+        },
+        distanceTraveled: "Kochi to Munnar: 130 km (4 hours)",
+      },
+      {
+        day: 4,
+        title: "Munnar Sightseeing",
+        description: "Explore Munnar's tea plantations, viewpoints, and natural beauty. Visit Eravikulam National Park and Mattupetty Dam.",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Eravikulam National Park",
+            duration: "2.5 hours",
+            description: "Spot Nilgiri Tahr and enjoy panoramic mountain views",
+          },
+          {
+            time: "11:00",
+            activity: "Tea Plantation Walk",
+            duration: "2 hours",
+            description: "Guided walk through tea gardens, interact with tea pickers",
+          },
+          {
+            time: "15:00",
+            activity: "Mattupetty Dam & Echo Point",
+            duration: "2 hours",
+            description: "Scenic spots with boating options and photography",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: true },
+        accommodation: {
+          hotelName: "Munnar Tea Country Resort",
+          hotelCategory: "4-Star Hill Resort",
+          roomType: "Valley View Room",
+          location: "Munnar",
+        },
+        distanceTraveled: "Local sightseeing: 40 km",
+      },
+      {
+        day: 5,
+        title: "Munnar to Alleppey - Houseboat Check-in",
+        description: "Drive to Alleppey and board your private houseboat for an overnight backwater cruise. Experience village life along the canals.",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Drive to Alleppey",
+            duration: "4 hours",
+            description: "Scenic drive descending from hills to backwaters",
+          },
+          {
+            time: "12:00",
+            activity: "Houseboat Check-in",
+            duration: "30 minutes",
+            description: "Board traditional Kerala houseboat (kettuvallam)",
+          },
+          {
+            time: "12:30",
+            activity: "Backwater Cruise",
+            duration: "Rest of day",
+            description: "Cruise through narrow canals, paddy fields, and villages. Watch sunset from deck.",
+          },
+        ],
+        meals: { breakfast: true, lunch: true, dinner: true },
+        accommodation: {
+          hotelName: "Premium Houseboat",
+          hotelCategory: "Deluxe Houseboat",
+          roomType: "AC Bedroom with attached bath",
+          location: "Alleppey Backwaters",
+        },
+        distanceTraveled: "Munnar to Alleppey: 170 km (4 hours)",
+      },
+      {
+        day: 6,
+        title: "Houseboat to Kumarakom - Ayurvedic Spa",
+        description: "Morning cruise continues, then check out and transfer to Kumarakom. Enjoy an authentic Ayurvedic massage in the evening.",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Morning Backwater Cruise",
+            duration: "3 hours",
+            description: "Continue cruising, watch village life wake up",
+          },
+          {
+            time: "11:00",
+            activity: "Check-out & Transfer",
+            duration: "1 hour",
+            description: "Disembark and transfer to Kumarakom resort",
+          },
+          {
+            time: "16:00",
+            activity: "Ayurvedic Spa Session",
+            duration: "1.5 hours",
+            description: "Traditional Kerala Ayurvedic massage and therapy",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: true },
+        accommodation: {
+          hotelName: "Kumarakom Lake Resort",
+          hotelCategory: "4-Star Lake Resort",
+          roomType: "Lake View Room",
+          location: "Kumarakom",
+        },
+        distanceTraveled: "Alleppey to Kumarakom: 32 km",
+      },
+      {
+        day: 7,
+        title: "Departure from Kochi",
+        description: "After breakfast, transfer to Cochin Airport for your onward journey. Tour ends with beautiful memories of Kerala.",
+        activities: [
+          {
+            time: "08:00",
+            activity: "Breakfast & Check-out",
+            duration: "1 hour",
+            description: "Final breakfast at resort",
+          },
+          {
+            time: "10:00",
+            activity: "Transfer to Airport",
+            duration: "2 hours",
+            description: "Drive to Cochin International Airport",
+          },
+        ],
+        meals: { breakfast: true, lunch: false, dinner: false },
+        accommodation: null,
+        distanceTraveled: "Kumarakom to Kochi Airport: 85 km (2 hours)",
+      },
+    ],
+    accommodation: {
+      hotels: ["Fort Heritage Hotel", "Munnar Tea Country Resort", "Premium Houseboat", "Kumarakom Lake Resort"],
+      category: "4-Star Hotels & Deluxe Houseboat",
+      roomTypes: ["Deluxe Room", "Valley View Room", "AC Houseboat Bedroom", "Lake View Room"],
+      upgradeAvailable: true,
+    },
+    transportation: {
+      type: "AC Sedan/SUV",
+      acAvailable: true,
+      pickupLocations: ["Cochin International Airport", "Kochi City Hotels"],
+      dropLocations: ["Cochin International Airport"],
+    },
+    meals: {
+      totalBreakfast: 6,
+      totalLunch: 1,
+      totalDinner: 4,
+      mealTypes: ["Buffet", "À la carte", "Traditional Kerala cuisine"],
+      dietaryOptions: ["Vegetarian", "Vegan", "Jain", "Non-vegetarian"],
+    },
+    guide: {
+      included: true,
+      languages: ["English", "Hindi", "Malayalam"],
+      type: 'Shared',
+    },
+    departureDates: [
+      "2026-04-10",
+      "2026-04-17",
+      "2026-04-24",
+      "2026-05-01",
+      "2026-05-08",
+      "2026-05-15",
+      "2026-05-22",
+      "2026-05-29",
+    ],
+    availableSeats: 16,
+    minGroupSize: 2,
+    maxGroupSize: 25,
+    rating: 4.9,
+    reviewCount: 567,
+    bookingCount: 2340,
+    badge: "Best Seller",
+    bestTimeToVisit: "October to March (pleasant weather)",
+    idealFor: ["Families", "Couples", "Nature Lovers", "Culture Enthusiasts"],
+    minAge: 3,
+    cancellationPolicy: "Free cancellation up to 10 days before departure. 50% refund for 5-10 days. No refund within 5 days.",
+    departureCity: "Kochi",
+    destination: "Kerala",
+  },
+];
+
+
+export interface Experience {
+  id: number;
+  name: string;
+  description: string;
+  duration: string;
+  price: number;
+  per: string;
+  image: string;
+  category: string;
+  time: string;
+  available: boolean;
+  gallery: string[];
+  highlights: string[];
+  included: string[];
+  notIncluded: string[];
+  ageRestriction: string;
+  maxCapacity: number;
+  minParticipants: number;
+  terms: string[];
+  availableTimeSlots: { time: string; spotsLeft: number }[];
+  rating: number;
+  reviewCount: number;
+}
+
+export const experiences: Experience[] = [
   {
     id: 1,
     name: "Sunrise Yoga on the Beach",
-    description: "Start your day with a guided yoga session on the white sand beach as the sun rises over the Indian Ocean.",
+    description: "Start your day with a guided yoga session on the white sand beach as the sun rises over the Indian Ocean. Our certified instructor will guide you through a peaceful flow suitable for all levels, helping you connect with nature and find inner balance.",
     duration: "1 hour",
     price: 45,
     per: "person",
     image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80",
+      "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=800&q=80",
+      "https://images.unsplash.com/photo-1588286840104-8957b019727f?w=800&q=80"
+    ],
     category: "Wellness",
     time: "6:30 AM",
     available: true,
+    highlights: [
+      "Certified yoga instructor",
+      "Beachfront location with ocean views",
+      "Suitable for all skill levels",
+      "Yoga mat and props provided",
+      "Complimentary herbal tea after session"
+    ],
+    included: ["Yoga mat", "Props (blocks, straps)", "Herbal tea", "Towel"],
+    notIncluded: ["Personal yoga wear", "Photography"],
+    ageRestriction: "All ages welcome (children under 12 must be accompanied)",
+    maxCapacity: 15,
+    minParticipants: 3,
+    terms: [
+      "Please arrive 10 minutes before start time",
+      "Wear comfortable clothing suitable for yoga",
+      "Session may be cancelled due to weather conditions",
+      "Full refund if cancelled 24 hours in advance"
+    ],
+    availableTimeSlots: [
+      { time: "6:30 AM", spotsLeft: 8 },
+      { time: "7:00 AM", spotsLeft: 12 }
+    ],
+    rating: 4.9,
+    reviewCount: 127
   },
   {
     id: 2,
     name: "Private Sunset Cruise",
-    description: "Sail on a traditional dhoni boat with cocktails and canapés while watching dolphins play at sunset.",
+    description: "Sail on a traditional dhoni boat with cocktails and canapés while watching dolphins play at sunset. This exclusive experience offers privacy and romance as you cruise through crystal-clear waters with stunning views of the Maldivian sunset.",
     duration: "2 hours",
     price: 180,
     per: "couple",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
+      "https://images.unsplash.com/photo-1540206395-68808572332f?w=800&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80"
+    ],
     category: "Adventure",
     time: "5:00 PM",
     available: true,
+    highlights: [
+      "Private traditional dhoni boat",
+      "Dolphin watching opportunities",
+      "Complimentary cocktails and canapés",
+      "Professional photographer available",
+      "Romantic sunset views"
+    ],
+    included: ["Private boat", "Captain and crew", "Cocktails", "Canapés", "Life jackets", "Towels"],
+    notIncluded: ["Photography service (available for $50)", "Additional drinks"],
+    ageRestriction: "Adults only (18+)",
+    maxCapacity: 4,
+    minParticipants: 2,
+    terms: [
+      "Booking is for 2 people, additional guests $90 per person",
+      "Weather dependent - alternative date offered if cancelled",
+      "No refund for no-shows",
+      "Cancellation 48 hours in advance for full refund"
+    ],
+    availableTimeSlots: [
+      { time: "5:00 PM", spotsLeft: 2 },
+      { time: "5:30 PM", spotsLeft: 4 }
+    ],
+    rating: 5.0,
+    reviewCount: 89
   },
   {
     id: 3,
     name: "Underwater Dining Experience",
-    description: "Dine 5 meters below sea level surrounded by coral reefs and marine life. 6-course tasting menu included.",
+    description: "Dine 5 meters below sea level surrounded by coral reefs and marine life. 6-course tasting menu included. This once-in-a-lifetime experience combines world-class cuisine with breathtaking underwater views in our award-winning restaurant.",
     duration: "2.5 hours",
     price: 350,
     per: "person",
     image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+      "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80",
+      "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=80",
+      "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&q=80"
+    ],
     category: "Dining",
     time: "7:00 PM",
     available: true,
+    highlights: [
+      "5 meters below sea level",
+      "360-degree underwater views",
+      "6-course tasting menu by Michelin-trained chef",
+      "Wine pairing available",
+      "Intimate seating for 14 guests only"
+    ],
+    included: ["6-course tasting menu", "Welcome champagne", "Souvenir photo", "Underwater viewing"],
+    notIncluded: ["Wine pairing ($120)", "Additional beverages", "Gratuity"],
+    ageRestriction: "Children 8+ welcome (children's menu available)",
+    maxCapacity: 14,
+    minParticipants: 1,
+    terms: [
+      "Smart casual dress code required",
+      "Dietary restrictions must be notified 48 hours in advance",
+      "No refund for cancellations within 72 hours",
+      "Experience duration approximately 2.5 hours"
+    ],
+    availableTimeSlots: [
+      { time: "6:30 PM", spotsLeft: 4 },
+      { time: "7:00 PM", spotsLeft: 2 },
+      { time: "8:00 PM", spotsLeft: 6 }
+    ],
+    rating: 4.8,
+    reviewCount: 203
   },
   {
     id: 4,
     name: "Guided Reef Snorkeling",
-    description: "Explore the house reef with a marine biologist. Spot turtles, rays, and over 200 species of tropical fish.",
+    description: "Explore the house reef with a marine biologist. Spot turtles, rays, and over 200 species of tropical fish. Learn about coral conservation while discovering the incredible biodiversity of the Maldivian underwater world.",
     duration: "1.5 hours",
     price: 65,
     per: "person",
     image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
+      "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=800&q=80",
+      "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=800&q=80"
+    ],
     category: "Adventure",
     time: "9:00 AM",
     available: true,
+    highlights: [
+      "Expert marine biologist guide",
+      "House reef with 200+ fish species",
+      "Turtle and ray sightings common",
+      "All equipment provided",
+      "Small group size (max 8)"
+    ],
+    included: ["Snorkel gear", "Life jacket", "Marine biologist guide", "Underwater photos", "Reef-safe sunscreen"],
+    notIncluded: ["Wetsuit (available for rent $15)", "GoPro rental ($25)"],
+    ageRestriction: "Ages 8+ (children must be confident swimmers)",
+    maxCapacity: 8,
+    minParticipants: 2,
+    terms: [
+      "Basic swimming ability required",
+      "Not suitable for non-swimmers",
+      "Weather dependent activity",
+      "Free cancellation up to 12 hours before"
+    ],
+    availableTimeSlots: [
+      { time: "9:00 AM", spotsLeft: 5 },
+      { time: "10:30 AM", spotsLeft: 3 },
+      { time: "2:00 PM", spotsLeft: 7 }
+    ],
+    rating: 4.9,
+    reviewCount: 156
   },
   {
     id: 5,
     name: "Maldivian Cooking Class",
-    description: "Learn to cook traditional Maldivian dishes with our head chef using fresh local ingredients.",
+    description: "Learn to cook traditional Maldivian dishes with our head chef using fresh local ingredients. Discover the secrets of Maldivian cuisine and take home recipes to recreate these authentic flavors.",
     duration: "2 hours",
     price: 85,
     per: "person",
     image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&q=80",
+      "https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=800&q=80"
+    ],
     category: "Dining",
     time: "10:00 AM",
     available: true,
+    highlights: [
+      "Learn from our head chef",
+      "Hands-on cooking experience",
+      "3 traditional Maldivian dishes",
+      "Fresh local ingredients",
+      "Recipe booklet to take home"
+    ],
+    included: ["All ingredients", "Chef instruction", "Apron", "Recipe booklet", "Lunch (your creations)", "Beverage"],
+    notIncluded: ["Additional drinks", "Photography"],
+    ageRestriction: "Ages 12+ (children 12-16 must be accompanied)",
+    maxCapacity: 10,
+    minParticipants: 4,
+    terms: [
+      "Please inform of any food allergies in advance",
+      "Vegetarian options available",
+      "Class conducted in English",
+      "Cancellation 24 hours in advance for full refund"
+    ],
+    availableTimeSlots: [
+      { time: "10:00 AM", spotsLeft: 6 },
+      { time: "3:00 PM", spotsLeft: 8 }
+    ],
+    rating: 4.7,
+    reviewCount: 94
   },
   {
     id: 6,
     name: "Full Day Island Hopping",
-    description: "Visit 3 local islands, swim with whale sharks, enjoy a beach BBQ lunch, and explore Maldivian culture.",
+    description: "Visit 3 local islands, swim with whale sharks, enjoy a beach BBQ lunch, and explore Maldivian culture. This comprehensive tour gives you an authentic glimpse into local island life while experiencing the natural beauty of the Maldives.",
     duration: "Full day",
     price: 220,
     per: "person",
     image: "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
+      "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=800&q=80",
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80"
+    ],
     category: "Adventure",
     time: "8:00 AM",
     available: false,
+    highlights: [
+      "Visit 3 authentic local islands",
+      "Whale shark swimming (seasonal)",
+      "Beach BBQ lunch included",
+      "Cultural village tour",
+      "Snorkeling at 2 locations"
+    ],
+    included: ["Boat transfers", "BBQ lunch", "Snorkel gear", "Guide", "Soft drinks", "Island entrance fees"],
+    notIncluded: ["Alcoholic beverages", "Personal expenses", "Tips"],
+    ageRestriction: "All ages welcome (children under 5 free)",
+    maxCapacity: 20,
+    minParticipants: 6,
+    terms: [
+      "Tour runs 8:00 AM - 5:00 PM",
+      "Whale shark sightings not guaranteed (seasonal)",
+      "Modest dress required for island visits",
+      "Weather dependent - alternative date offered if cancelled"
+    ],
+    availableTimeSlots: [
+      { time: "8:00 AM", spotsLeft: 0 }
+    ],
+    rating: 4.8,
+    reviewCount: 178
   },
 ];
 
@@ -2950,3 +4289,332 @@ export const packageReviews: PackageReview[] = [
     travelerType: "Couple",
   },
 ];
+
+// ============================================
+// ITINERARY BUILDER DATA
+// ============================================
+
+export interface TimeSlot {
+  time: string;
+  available: boolean;
+  capacity?: number;
+  remaining?: number;
+}
+
+export interface ServiceWithTimeSlots {
+  serviceId: string;
+  serviceName: string;
+  type: 'dining' | 'spa' | 'activity' | 'experience';
+  duration: number; // minutes
+  price: number;
+  image: string;
+  timeSlots: TimeSlot[];
+  category?: string;
+}
+
+// Time slots for different service types
+export const diningTimeSlots: ServiceWithTimeSlots[] = [
+  {
+    serviceId: "dining-breakfast",
+    serviceName: "Breakfast Buffet",
+    type: "dining",
+    duration: 90,
+    price: 35,
+    image: "https://images.unsplash.com/photo-1533777324565-a040eb52facd?w=400&q=80",
+    category: "Dining",
+    timeSlots: [
+      { time: "07:00", available: true, capacity: 50, remaining: 12 },
+      { time: "08:00", available: true, capacity: 50, remaining: 8 },
+      { time: "09:00", available: true, capacity: 50, remaining: 25 },
+      { time: "10:00", available: true, capacity: 50, remaining: 40 },
+    ],
+  },
+  {
+    serviceId: "dining-lunch",
+    serviceName: "Poolside Lunch",
+    type: "dining",
+    duration: 60,
+    price: 45,
+    image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80",
+    category: "Dining",
+    timeSlots: [
+      { time: "12:00", available: true, capacity: 40, remaining: 15 },
+      { time: "13:00", available: true, capacity: 40, remaining: 5 },
+      { time: "14:00", available: true, capacity: 40, remaining: 20 },
+      { time: "15:00", available: true, capacity: 40, remaining: 35 },
+    ],
+  },
+  {
+    serviceId: "dining-dinner",
+    serviceName: "Fine Dining Experience",
+    type: "dining",
+    duration: 120,
+    price: 85,
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80",
+    category: "Dining",
+    timeSlots: [
+      { time: "18:00", available: true, capacity: 30, remaining: 8 },
+      { time: "19:00", available: true, capacity: 30, remaining: 2 },
+      { time: "20:00", available: true, capacity: 30, remaining: 12 },
+      { time: "21:00", available: true, capacity: 30, remaining: 25 },
+    ],
+  },
+];
+
+export const spaTimeSlots: ServiceWithTimeSlots[] = [
+  {
+    serviceId: "spa-massage",
+    serviceName: "Swedish Massage",
+    type: "spa",
+    duration: 60,
+    price: 120,
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80",
+    category: "Spa & Wellness",
+    timeSlots: [
+      { time: "09:00", available: true },
+      { time: "10:00", available: true },
+      { time: "11:00", available: false },
+      { time: "12:00", available: true },
+      { time: "14:00", available: true },
+      { time: "15:00", available: true },
+      { time: "16:00", available: true },
+      { time: "17:00", available: false },
+      { time: "18:00", available: true },
+      { time: "19:00", available: true },
+    ],
+  },
+  {
+    serviceId: "spa-facial",
+    serviceName: "Luxury Facial Treatment",
+    type: "spa",
+    duration: 90,
+    price: 150,
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80",
+    category: "Spa & Wellness",
+    timeSlots: [
+      { time: "09:00", available: true },
+      { time: "10:30", available: true },
+      { time: "12:00", available: false },
+      { time: "14:00", available: true },
+      { time: "15:30", available: true },
+      { time: "17:00", available: true },
+    ],
+  },
+  {
+    serviceId: "spa-couples",
+    serviceName: "Couples Spa Package",
+    type: "spa",
+    duration: 120,
+    price: 280,
+    image: "https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?w=400&q=80",
+    category: "Spa & Wellness",
+    timeSlots: [
+      { time: "10:00", available: true },
+      { time: "12:00", available: true },
+      { time: "14:00", available: false },
+      { time: "16:00", available: true },
+      { time: "18:00", available: true },
+    ],
+  },
+];
+
+export const activityTimeSlots: ServiceWithTimeSlots[] = [
+  {
+    serviceId: "activity-yoga",
+    serviceName: "Morning Yoga Session",
+    type: "activity",
+    duration: 60,
+    price: 25,
+    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80",
+    category: "Activities",
+    timeSlots: [
+      { time: "06:00", available: true, capacity: 20, remaining: 8 },
+      { time: "07:00", available: true, capacity: 20, remaining: 5 },
+      { time: "08:00", available: true, capacity: 20, remaining: 15 },
+    ],
+  },
+  {
+    serviceId: "activity-fitness",
+    serviceName: "Personal Training Session",
+    type: "activity",
+    duration: 60,
+    price: 80,
+    image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80",
+    category: "Activities",
+    timeSlots: [
+      { time: "06:00", available: true },
+      { time: "07:00", available: true },
+      { time: "08:00", available: false },
+      { time: "09:00", available: true },
+      { time: "17:00", available: true },
+      { time: "18:00", available: true },
+      { time: "19:00", available: true },
+    ],
+  },
+  {
+    serviceId: "activity-tennis",
+    serviceName: "Tennis Court Booking",
+    type: "activity",
+    duration: 60,
+    price: 40,
+    image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=400&q=80",
+    category: "Activities",
+    timeSlots: [
+      { time: "07:00", available: true },
+      { time: "08:00", available: true },
+      { time: "09:00", available: false },
+      { time: "10:00", available: true },
+      { time: "16:00", available: true },
+      { time: "17:00", available: true },
+      { time: "18:00", available: false },
+    ],
+  },
+];
+
+// AI-generated itinerary templates
+export interface AIItineraryTemplate {
+  id: string;
+  name: string;
+  description: string;
+  travelType: 'romantic' | 'family' | 'business' | 'wellness' | 'adventure';
+  duration: number; // days
+  items: Array<{
+    day: number;
+    time: string;
+    serviceId: string;
+    serviceName: string;
+    type: string;
+    duration: number;
+    price: number;
+    reason: string; // Why AI suggests this
+  }>;
+  totalCost: number;
+  tags: string[];
+}
+
+export const aiItineraryTemplates: AIItineraryTemplate[] = [
+  {
+    id: "ai-romantic-3d",
+    name: "Romantic Getaway - 3 Days",
+    description: "Perfect for couples seeking relaxation and romance",
+    travelType: "romantic",
+    duration: 3,
+    items: [
+      // Day 1
+      { day: 1, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Start your day with a leisurely breakfast" },
+      { day: 1, time: "11:00", serviceId: "spa-couples", serviceName: "Couples Spa Package", type: "spa", duration: 120, price: 280, reason: "Relax together with a couples massage" },
+      { day: 1, time: "19:00", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Romantic candlelit dinner" },
+      
+      // Day 2
+      { day: 2, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Energize for the day ahead" },
+      { day: 2, time: "17:00", serviceId: "exp-sunset-cruise", serviceName: "Sunset Cruise", type: "experience", duration: 120, price: 180, reason: "Unforgettable sunset views together" },
+      { day: 2, time: "20:00", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Another romantic evening" },
+      
+      // Day 3
+      { day: 3, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Final morning together" },
+      { day: 3, time: "10:00", serviceId: "spa-massage", serviceName: "Swedish Massage", type: "spa", duration: 60, price: 120, reason: "Relaxing farewell treatment" },
+    ],
+    totalCost: 855,
+    tags: ["Couples", "Relaxation", "Romance", "Spa"],
+  },
+  {
+    id: "ai-family-4d",
+    name: "Family Fun - 4 Days",
+    description: "Action-packed itinerary for families with children",
+    travelType: "family",
+    duration: 4,
+    items: [
+      // Day 1
+      { day: 1, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Fuel up for adventure" },
+      { day: 1, time: "10:00", serviceId: "exp-snorkeling", serviceName: "Snorkeling Adventure", type: "experience", duration: 180, price: 120, reason: "Kids love underwater exploration" },
+      { day: 1, time: "19:00", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Family dinner" },
+      
+      // Day 2
+      { day: 2, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Start the day right" },
+      { day: 2, time: "14:00", serviceId: "exp-water-sports", serviceName: "Water Sports Package", type: "experience", duration: 120, price: 150, reason: "Exciting water activities" },
+      { day: 2, time: "19:00", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Evening meal together" },
+      
+      // Day 3
+      { day: 3, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Morning energy boost" },
+      { day: 3, time: "10:00", serviceId: "exp-island-tour", serviceName: "Island Discovery Tour", type: "experience", duration: 240, price: 200, reason: "Explore local culture and nature" },
+      { day: 3, time: "19:00", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Dinner time" },
+      
+      // Day 4
+      { day: 4, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Last breakfast" },
+      { day: 4, time: "12:00", serviceId: "dining-lunch", serviceName: "Poolside Lunch", type: "dining", duration: 60, price: 45, reason: "Relaxing final meal" },
+    ],
+    totalCost: 910,
+    tags: ["Family", "Adventure", "Activities", "Kids-Friendly"],
+  },
+  {
+    id: "ai-wellness-3d",
+    name: "Wellness Retreat - 3 Days",
+    description: "Rejuvenate your mind, body, and soul",
+    travelType: "wellness",
+    duration: 3,
+    items: [
+      // Day 1
+      { day: 1, time: "06:00", serviceId: "activity-yoga", serviceName: "Morning Yoga Session", type: "activity", duration: 60, price: 25, reason: "Start with mindful movement" },
+      { day: 1, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Healthy breakfast options" },
+      { day: 1, time: "10:00", serviceId: "spa-massage", serviceName: "Swedish Massage", type: "spa", duration: 60, price: 120, reason: "Release tension and stress" },
+      { day: 1, time: "14:00", serviceId: "spa-facial", serviceName: "Luxury Facial Treatment", type: "spa", duration: 90, price: 150, reason: "Skin rejuvenation" },
+      
+      // Day 2
+      { day: 2, time: "06:00", serviceId: "activity-yoga", serviceName: "Morning Yoga Session", type: "activity", duration: 60, price: 25, reason: "Continue your practice" },
+      { day: 2, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Nutritious start" },
+      { day: 2, time: "10:00", serviceId: "activity-fitness", serviceName: "Personal Training Session", type: "activity", duration: 60, price: 80, reason: "Personalized fitness guidance" },
+      { day: 2, time: "15:00", serviceId: "spa-massage", serviceName: "Swedish Massage", type: "spa", duration: 60, price: 120, reason: "Deep relaxation" },
+      
+      // Day 3
+      { day: 3, time: "06:00", serviceId: "activity-yoga", serviceName: "Morning Yoga Session", type: "activity", duration: 60, price: 25, reason: "Final mindful session" },
+      { day: 3, time: "08:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Farewell breakfast" },
+      { day: 3, time: "10:00", serviceId: "spa-facial", serviceName: "Luxury Facial Treatment", type: "spa", duration: 90, price: 150, reason: "Glowing skin to take home" },
+    ],
+    totalCost: 800,
+    tags: ["Wellness", "Spa", "Yoga", "Relaxation", "Self-Care"],
+  },
+  {
+    id: "ai-business-2d",
+    name: "Business Traveler - 2 Days",
+    description: "Efficient schedule for business travelers",
+    travelType: "business",
+    duration: 2,
+    items: [
+      // Day 1
+      { day: 1, time: "07:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Quick, efficient breakfast" },
+      { day: 1, time: "12:00", serviceId: "dining-lunch", serviceName: "Poolside Lunch", type: "dining", duration: 60, price: 45, reason: "Working lunch option" },
+      { day: 1, time: "18:00", serviceId: "activity-fitness", serviceName: "Personal Training Session", type: "activity", duration: 60, price: 80, reason: "Stay fit during travel" },
+      { day: 1, time: "19:30", serviceId: "dining-dinner", serviceName: "Fine Dining Experience", type: "dining", duration: 120, price: 85, reason: "Business dinner setting" },
+      
+      // Day 2
+      { day: 2, time: "07:00", serviceId: "dining-breakfast", serviceName: "Breakfast Buffet", type: "dining", duration: 90, price: 35, reason: "Early start" },
+      { day: 2, time: "12:00", serviceId: "dining-lunch", serviceName: "Poolside Lunch", type: "dining", duration: 60, price: 45, reason: "Midday break" },
+      { day: 2, time: "17:00", serviceId: "spa-massage", serviceName: "Swedish Massage", type: "spa", duration: 60, price: 120, reason: "Unwind after meetings" },
+    ],
+    totalCost: 445,
+    tags: ["Business", "Efficient", "Productive", "Networking"],
+  },
+];
+
+// Helper function to generate AI suggestions based on preferences
+export function generateAISuggestions(
+  checkIn: string,
+  checkOut: string,
+  travelType: 'romantic' | 'family' | 'business' | 'wellness' | 'adventure',
+  preferences?: {
+    likesActivities?: boolean;
+    likesSpa?: boolean;
+    dietaryRestrictions?: string[];
+  }
+): AIItineraryTemplate | null {
+  const nights = Math.ceil(
+    (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24)
+  );
+  
+  // Find matching template
+  const template = aiItineraryTemplates.find(
+    t => t.travelType === travelType && t.duration === nights
+  );
+  
+  return template || aiItineraryTemplates[0]; // Fallback to first template
+}

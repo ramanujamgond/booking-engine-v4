@@ -13,7 +13,7 @@ export default function ConfirmationPage({ params }: { params: Promise<{ booking
   // Try to find booking from mock data, fallback to generated data
   const mockBooking = mockBookings.find(b => b.id === bookingId);
   
-  const booking = mockBooking || {
+  const booking: any = mockBooking || {
     id: bookingId,
     reference: "BK" + bookingId.toUpperCase().slice(0, 8),
     status: "CONFIRMED",

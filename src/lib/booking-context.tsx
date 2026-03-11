@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 export interface CartRoom {
   roomId: number;
@@ -140,7 +140,8 @@ export function formatPrice(amount: number, currency: Currency): string {
     ? Math.round(converted)
     : Math.round(converted * Math.pow(10, decimals)) / Math.pow(10, decimals);
   
-  return `${symbol}${rounded.toLocaleString(undefined, { 
+  // Use en-US locale for consistent server/client rendering
+  return `${symbol}${rounded.toLocaleString('en-US', { 
     minimumFractionDigits: decimals, 
     maximumFractionDigits: decimals 
   })}`;
@@ -187,18 +188,22 @@ const mockCoupons: Record<string, AppliedCoupon> = {
 };
 
 export function BookingProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<BookingState>(() => {
-    // Load saved currency from localStorage
-    const savedCurrency = typeof window !== 'undefined' ? localStorage.getItem('hotelkite_currency') : null;
-    return {
-      search: { checkIn: "2026-03-15", checkOut: "2026-03-18", totalAdults: 2, totalChildren: 0, totalInfants: 0 },
-      cart: [],
-      selectedAddOns: [],
-      configuringRoom: null,
-      currency: (savedCurrency as Currency) || "USD",
-      appliedCoupon: null,
-    };
+  const [state, setState] = useState<BookingState>({
+    search: { checkIn: "2026-03-15", checkOut: "2026-03-18", totalAdults: 2, totalChildren: 0, totalInfants: 0 },
+    cart: [],
+    selectedAddOns: [],
+    configuringRoom: null,
+    currency: "USD", // Always start with USD for SSR
+    appliedCoupon: null,
   });
+
+  // Load saved currency from localStorage after hydration
+  useEffect(() => {
+    const savedCurrency = localStorage.getItem('hotelkite_currency');
+    if (savedCurrency && savedCurrency !== state.currency) {
+      setState((s) => ({ ...s, currency: savedCurrency as Currency }));
+    }
+  }, []);
 
   const nights = Math.max(1, Math.round(
     (new Date(state.search.checkOut).getTime() - new Date(state.search.checkIn).getTime()) / 86400000
