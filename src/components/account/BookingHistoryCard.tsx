@@ -1,6 +1,7 @@
 "use client";
-import { motion } from "framer-motion";
-import { Calendar, MapPin, Users, Download, Edit, X, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Calendar, MapPin, Users, Download, Edit, X, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import Badge from "@/components/shared/Badge";
 import type { Booking } from "@/lib/mock-data";
@@ -11,6 +12,9 @@ interface BookingHistoryCardProps {
 }
 
 export default function BookingHistoryCard({ booking, index }: BookingHistoryCardProps) {
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
   const checkInDate = new Date(booking.checkIn);
   const checkOutDate = new Date(booking.checkOut);
   const isUpcoming = checkInDate > new Date();
@@ -20,13 +24,43 @@ export default function BookingHistoryCard({ booking, index }: BookingHistoryCar
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   };
 
+  const handleDownloadVoucher = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsDownloading(true);
+    
+    // Mock PDF generation delay
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    
+    setIsDownloading(false);
+    setShowToast(true);
+    
+    // Hide toast after 3 seconds
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.3 }}
-      className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all ${isCancelled ? "opacity-60" : ""}`}
-    >
+    <>
+      {/* Success Toast */}
+      <AnimatePresence>
+        {showToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -50, x: "-50%" }}
+            animate={{ opacity: 1, y: 0, x: "-50%" }}
+            exit={{ opacity: 0, y: -50, x: "-50%" }}
+            className="fixed top-4 left-1/2 z-50 bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2"
+          >
+            <Check className="w-5 h-5" />
+            <span className="text-sm font-medium">Voucher downloaded successfully!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: index * 0.1, duration: 0.3 }}
+        className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all ${isCancelled ? "opacity-60" : ""}`}
+      >
       <div className="flex flex-col md:flex-row">
         {/* Image */}
         <div className="relative w-full md:w-48 h-48 md:h-auto overflow-hidden">
@@ -98,12 +132,19 @@ export default function BookingHistoryCard({ booking, index }: BookingHistoryCar
             {/* Action Buttons */}
             {!isCancelled && isUpcoming && (
               <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={handleDownloadVoucher}
+                  disabled={isDownloading}
+                  className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  {isDownloading ? "Downloading..." : "Download Voucher"}
+                </button>
                 <Link
                   href={`/bookings/${booking.id}`}
                   className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-full bg-bg text-text hover:bg-border-light transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  Voucher
+                  View Details
                 </Link>
                 <button className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-full bg-bg text-text hover:bg-border-light transition-colors">
                   <Edit className="w-3.5 h-3.5" />
@@ -117,13 +158,23 @@ export default function BookingHistoryCard({ booking, index }: BookingHistoryCar
             )}
 
             {!isCancelled && !isUpcoming && (
-              <Link
-                href={`/bookings/${booking.id}`}
-                className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors"
-              >
-                View Details
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={handleDownloadVoucher}
+                  disabled={isDownloading}
+                  className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-full bg-bg text-text hover:bg-border-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  {isDownloading ? "Downloading..." : "Voucher"}
+                </button>
+                <Link
+                  href={`/bookings/${booking.id}`}
+                  className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors"
+                >
+                  View Details
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             )}
 
             {isCancelled && (
@@ -133,5 +184,6 @@ export default function BookingHistoryCard({ booking, index }: BookingHistoryCar
         </div>
       </div>
     </motion.div>
+    </>
   );
 }

@@ -4,8 +4,10 @@ import { Users, Search, Minus, Plus, Sparkles, Bot } from "lucide-react";
 import { useState } from "react";
 import { useBooking } from "@/lib/booking-context";
 import DateRangePicker from "./DateRangePicker";
+import { useRouter } from "next/navigation";
 
 export default function BookingWidget() {
+  const router = useRouter();
   const { state, setSearch, nights } = useBooking();
   const { checkIn, checkOut, totalAdults, totalChildren } = state.search;
   const [showGuests, setShowGuests] = useState(false);
@@ -14,6 +16,10 @@ export default function BookingWidget() {
 
   const update = (partial: Partial<typeof state.search>) =>
     setSearch({ ...state.search, ...partial });
+
+  const handleSearch = () => {
+    router.push("/search");
+  };
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-8 py-4">
@@ -40,7 +46,10 @@ export default function BookingWidget() {
                 placeholder='Try: "Ocean view room for 2 adults, March 15-18, with breakfast"'
                 className="w-full pl-10 pr-4 py-3 bg-bg rounded-xl text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
             </div>
-            <button className="flex items-center justify-center gap-2 bg-cta text-white font-semibold px-6 py-3 rounded-full hover:bg-cta-hover transition-colors text-sm whitespace-nowrap">
+            <button 
+              onClick={handleSearch}
+              className="flex items-center justify-center gap-2 bg-cta text-white font-semibold px-6 py-3 rounded-full hover:bg-cta-hover transition-colors text-sm whitespace-nowrap"
+            >
               <Sparkles className="w-4 h-4" /> Find My Room
             </button>
           </div>
@@ -72,19 +81,36 @@ export default function BookingWidget() {
               {showGuests && (
                 <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-lg p-4 z-20 border border-border-light">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm">Adults</span>
+                    <div>
+                      <span className="text-sm font-medium">Adults</span>
+                      <p className="text-xs text-muted">Age 13+</p>
+                    </div>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => update({ totalAdults: Math.max(1, totalAdults - 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center"><Minus className="w-3 h-3" /></button>
+                      <button onClick={() => update({ totalAdults: Math.max(1, totalAdults - 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Minus className="w-3 h-3" /></button>
                       <span className="text-sm font-medium w-4 text-center">{totalAdults}</span>
-                      <button onClick={() => update({ totalAdults: Math.min(10, totalAdults + 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center"><Plus className="w-3 h-3" /></button>
+                      <button onClick={() => update({ totalAdults: Math.min(10, totalAdults + 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Plus className="w-3 h-3" /></button>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <span className="text-sm font-medium">Children</span>
+                      <p className="text-xs text-muted">Age 2-12</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button onClick={() => update({ totalChildren: Math.max(0, totalChildren - 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Minus className="w-3 h-3" /></button>
+                      <span className="text-sm font-medium w-4 text-center">{totalChildren}</span>
+                      <button onClick={() => update({ totalChildren: Math.min(8, totalChildren + 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Plus className="w-3 h-3" /></button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm">Children</span>
+                    <div>
+                      <span className="text-sm font-medium">Infants</span>
+                      <p className="text-xs text-muted">Under 2</p>
+                    </div>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => update({ totalChildren: Math.max(0, totalChildren - 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center"><Minus className="w-3 h-3" /></button>
-                      <span className="text-sm font-medium w-4 text-center">{totalChildren}</span>
-                      <button onClick={() => update({ totalChildren: Math.min(8, totalChildren + 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center"><Plus className="w-3 h-3" /></button>
+                      <button onClick={() => update({ totalInfants: Math.max(0, (state.search.totalInfants || 0) - 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Minus className="w-3 h-3" /></button>
+                      <span className="text-sm font-medium w-4 text-center">{state.search.totalInfants || 0}</span>
+                      <button onClick={() => update({ totalInfants: Math.min(4, (state.search.totalInfants || 0) + 1) })} className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center hover:bg-bg transition-colors"><Plus className="w-3 h-3" /></button>
                     </div>
                   </div>
                   <button onClick={() => setShowGuests(false)} className="w-full mt-3 text-xs font-medium text-cta">Done</button>
@@ -94,7 +120,10 @@ export default function BookingWidget() {
 
             {/* Search button */}
             <div className="flex items-end">
-              <button className="w-full flex items-center justify-center gap-2 bg-cta text-white font-semibold px-4 h-[42px] rounded-full hover:bg-cta-hover transition-colors text-sm">
+              <button 
+                onClick={handleSearch}
+                className="w-full flex items-center justify-center gap-2 bg-cta text-white font-semibold px-4 h-[42px] rounded-full hover:bg-cta-hover transition-colors text-sm"
+              >
                 <Search className="w-4 h-4" /> Search Rooms
               </button>
             </div>

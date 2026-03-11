@@ -1602,6 +1602,14 @@ export interface GuestPreferences {
   roomType: string[];
   floorPreference: string;
   bedPreference: string;
+  viewPreference: string[];
+  dietaryRestrictions: string[];
+  mealPlanPreference: string;
+  accessibilityNeeds: string[];
+  amenityPreferences: string[];
+  languagePreference: string;
+  currencyPreference: string;
+  timezonePreference: string;
   specialRequests: string;
 }
 
@@ -1609,7 +1617,22 @@ export const mockGuestPreferences: GuestPreferences = {
   roomType: ["Ocean View", "Suite"],
   floorPreference: "High Floor",
   bedPreference: "King Bed",
+  viewPreference: ["Ocean View", "Pool View"],
+  dietaryRestrictions: ["Vegetarian", "Gluten-Free"],
+  mealPlanPreference: "Half Board",
+  accessibilityNeeds: [],
+  amenityPreferences: ["High-Speed WiFi", "Spa Access", "Late Checkout"],
+  languagePreference: "English",
+  currencyPreference: "USD",
+  timezonePreference: "UTC-5 (EST)",
   specialRequests: "Late checkout when available, quiet room away from elevator",
+};
+
+export const mockConfidenceScores = {
+  roomType: 85,
+  floor: 70,
+  bed: 90,
+  view: 60,
 };
 
 export interface PromoCode {
@@ -2535,3 +2558,51 @@ export function calculateRefund(booking: Booking, cancellationDate: Date): {
     };
   }
 }
+
+// Guest Profile Mock Data
+export const mockGuestProfile = {
+  name: "John Anderson",
+  email: "john.anderson@email.com",
+  phone: "+1 555-0123",
+  dateOfBirth: "1985-06-15",
+  gender: "Male",
+  nationality: "United States",
+  profilePhoto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+};
+
+// Contact Preferences Mock Data
+export const mockContactPreferences = {
+  emailNotifications: true,
+  smsNotifications: true,
+  whatsappNotifications: false,
+  marketingCommunications: true,
+};
+
+// Saved Addresses Mock Data
+export const mockAddresses = [
+  {
+    id: "addr-1",
+    type: "home" as const,
+    street: "123 Main Street, Apt 4B",
+    city: "New York",
+    state: "NY",
+    zipCode: "10001",
+    country: "United States",
+  },
+  {
+    id: "addr-2",
+    type: "work" as const,
+    street: "456 Business Ave, Suite 200",
+    city: "New York",
+    state: "NY",
+    zipCode: "10002",
+    country: "United States",
+  },
+];
+
+// Emergency Contact Mock Data
+export const mockEmergencyContact = {
+  name: "Sarah Anderson",
+  phone: "+1 555-0124",
+  relationship: "Spouse",
+};

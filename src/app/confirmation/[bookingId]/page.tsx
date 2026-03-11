@@ -1,14 +1,21 @@
 "use client";
+import { use } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle, Download, Calendar, Mail, MapPin, Phone, User, CreditCard, Home, ArrowRight } from "lucide-react";
+import { CheckCircle, Download, Calendar, Mail, MapPin, Phone, User, CreditCard, Home, ArrowRight, QrCode } from "lucide-react";
 import Link from "next/link";
-import { hotel } from "@/lib/mock-data";
+import { hotel, mockBookings } from "@/lib/mock-data";
+import { useBooking, currencyConfig, formatPrice } from "@/lib/booking-context";
 
-export default function ConfirmationPage({ params }: { params: { bookingId: string } }) {
-  // Mock booking data
-  const booking = {
-    id: params.bookingId,
-    reference: "BK" + params.bookingId.toUpperCase(),
+export default function ConfirmationPage({ params }: { params: Promise<{ bookingId: string }> }) {
+  const { bookingId } = use(params);
+  const { currency } = useBooking();
+  
+  // Try to find booking from mock data, fallback to generated data
+  const mockBooking = mockBookings.find(b => b.id === bookingId);
+  
+  const booking = mockBooking || {
+    id: bookingId,
+    reference: "BK" + bookingId.toUpperCase().slice(0, 8),
     status: "CONFIRMED",
     hotelName: hotel.name,
     hotelImage: hotel.heroImage,
@@ -25,7 +32,12 @@ export default function ConfirmationPage({ params }: { params: { bookingId: stri
     totalAmount: 897,
     paymentMethod: "Visa •••• 4242",
     bookingDate: "2026-03-05",
+    paymentCurrency: "USD",
+    qrCode: `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23000' width='200' height='200'/%3E%3Crect fill='%23fff' x='20' y='20' width='160' height='160'/%3E%3Ctext x='100' y='110' font-size='14' text-anchor='middle' fill='%23000'%3E${bookingId}%3C/text%3E%3C/svg%3E`,
   };
+
+  const paymentCurrency = booking.paymentCurrency || "USD";
+  const showDualCurrency = currency !== paymentCurrency;
 
   return (
     <div className="min-h-screen bg-bg">
@@ -59,27 +71,39 @@ export default function ConfirmationPage({ params }: { params: { bookingId: stri
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8">
-        {/* Booking Reference */}
+        {/* Booking Reference with QR Code */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
           className="bg-white rounded-xl border border-border-light p-6 mb-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
+          <div className="flex flex-col sm:flex-row gap-6">
+            <div className="flex-1">
               <p className="text-xs text-muted mb-1">Booking Reference</p>
-              <p className="text-2xl font-heading font-semibold">{booking.reference}</p>
+              <p className="text-2xl font-heading font-semibold mb-4">{booking.reference}</p>
+              <div className="flex flex-wrap gap-3">
+                <button className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors">
+                  <Download className="w-4 h-4" />
+                  Download Voucher
+                </button>
+                <button className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-bg hover:bg-tag-bg transition-colors">
+                  <Calendar className="w-4 h-4" />
+                  Add to Calendar
+                </button>
+              </div>
             </div>
-            <div className="flex gap-3">
-              <button className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-bg hover:bg-tag-bg transition-colors">
-                <Download className="w-4 h-4" />
-                Download Voucher
-              </button>
-              <button className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-bg hover:bg-tag-bg transition-colors">
-                <Calendar className="w-4 h-4" />
-                Add to Calendar
-              </button>
+            <div className="flex flex-col items-center">
+              <div className="bg-white p-3 rounded-lg border-2 border-border-light">
+                <img 
+                  src={booking.qrCode || `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23000' width='200' height='200'/%3E%3Crect fill='%23fff' x='20' y='20' width='160' height='160'/%3E%3C/svg%3E`}
+                  alt="Booking QR Code"
+                  className="w-32 h-32"
+                />
+              </div>
+              <p className="text-xs text-muted mt-2 flex items-center gap-1">
+                <QrCode className="w-3 h-3" /> Scan at check-in
+              </p>
             </div>
           </div>
         </motion.div>
@@ -229,6 +253,20 @@ export default function ConfirmationPage({ params }: { params: { bookingId: stri
                 </div>
               </div>
 
+              {showDualCurrency && (
+                <div className="bg-accent/10 border border-accent/20 rounded-lg p-3 mb-4">
+                  <p className="text-xs text-muted mb-1">Paid in {paymentCurrency}</p>
+                  <p className="text-sm font-semibold mb-2">{currencyConfig[paymentCurrency as keyof typeof currencyConfig].symbol}{booking.totalAmount}</p>
+                  <div className="border-t border-accent/20 pt-2 mt-2">
+                    <p className="text-xs text-muted mb-1">Equivalent in {currency}</p>
+                    <p className="text-sm font-medium">{formatPrice(booking.totalAmount, currency)}</p>
+                    <p className="text-xs text-muted mt-1">
+                      Rate: 1 {paymentCurrency} = {(currencyConfig[currency].rate / currencyConfig[paymentCurrency as keyof typeof currencyConfig].rate).toFixed(4)} {currency}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="bg-bg rounded-lg p-3 mb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <CreditCard className="w-4 h-4 text-muted" />
@@ -237,9 +275,13 @@ export default function ConfirmationPage({ params }: { params: { bookingId: stri
                 <p className="text-sm font-medium">{booking.paymentMethod}</p>
               </div>
 
-              <Link href="/account" className="w-full flex items-center justify-center gap-2 text-sm font-semibold px-4 py-3 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors">
+              <Link href="/bookings" className="w-full flex items-center justify-center gap-2 text-sm font-semibold px-4 py-3 rounded-full bg-cta text-white hover:bg-cta-hover transition-colors mb-3">
+                View My Bookings
+              </Link>
+              
+              <Link href="/account" className="w-full flex items-center justify-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full border border-border-light hover:bg-bg transition-colors">
                 <Home className="w-4 h-4" />
-                View in My Account
+                Go to My Account
               </Link>
 
               <div className="mt-4 pt-4 border-t border-border-light">

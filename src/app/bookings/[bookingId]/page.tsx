@@ -1,5 +1,5 @@
 "use client";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { mockBookings } from "@/lib/mock-data";
 import VoucherHeader from "@/components/booking/VoucherHeader";
 import HotelInfoCard from "@/components/booking/HotelInfoCard";
@@ -8,9 +8,11 @@ import QRCodeDisplay from "@/components/booking/QRCodeDisplay";
 import PaymentSummaryCard from "@/components/booking/PaymentSummaryCard";
 import ActionButtons from "@/components/booking/ActionButtons";
 import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 
 export default function BookingDetailsPage() {
   const params = useParams();
+  const router = useRouter();
   const bookingId = params.bookingId as string;
 
   const booking = mockBookings.find((b) => b.id === bookingId);
@@ -46,6 +48,15 @@ export default function BookingDetailsPage() {
         transition={{ duration: 0.3 }}
         className="max-w-4xl mx-auto px-4"
       >
+        {/* Back Button */}
+        <button
+          onClick={() => router.push("/account")}
+          className="flex items-center gap-2 text-sm font-medium text-text hover:text-cta transition-colors mb-6 print:hidden"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to My Bookings
+        </button>
+
         {/* Voucher Header */}
         <VoucherHeader booking={booking} />
 

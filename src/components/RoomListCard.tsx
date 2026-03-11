@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Users, Maximize2, Bed, Check, TrendingDown, Flame, ArrowRight, Eye, Images, Sparkles, Heart } from "lucide-react";
 import { useBooking } from "@/lib/booking-context";
 import ImageGallery from "./ImageGallery";
+import Link from "next/link";
 
 interface Room {
   id: number;
@@ -137,6 +138,12 @@ export default function RoomListCard({ room, index }: { room: Room; index: numbe
                 ))}
               </div>
             )}
+            <Link
+              href={`/rooms/${room.id}`}
+              className="flex items-center gap-1 text-xs font-medium text-cta px-3 py-2 rounded-full border border-cta/20 hover:bg-cta/5 transition-colors"
+            >
+              <Eye className="w-3.5 h-3.5" /> Details
+            </Link>
             <button
               onClick={() => !soldOut && openRoomConfig(room.id)}
               disabled={soldOut}

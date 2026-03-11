@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Users, Maximize2, Bed, Check, TrendingDown, Flame, ArrowRight, Eye, Images } from "lucide-react";
 import { useBooking } from "@/lib/booking-context";
 import ImageGallery from "./ImageGallery";
+import Link from "next/link";
 
 interface Room {
   id: number; name: string; description: string; size: string; maxGuests: number;
@@ -85,19 +86,27 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
             </div>
             <p className="text-[10px] text-muted">per night · taxes included</p>
           </div>
-          <button
-            onClick={() => !soldOut && openRoomConfig(room.id)}
-            disabled={soldOut}
-            className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors ${
-              soldOut
-                ? "bg-muted/20 text-muted cursor-not-allowed"
-                : inCart
-                  ? "bg-cta/10 text-cta border border-cta"
-                  : "bg-cta text-white hover:bg-cta-hover"
-            }`}
-          >
-            {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
-          </button>
+          <div className="flex gap-2">
+            <Link
+              href={`/rooms/${room.id}`}
+              className="flex items-center gap-1 text-xs font-medium text-cta px-3 py-2 rounded-full border border-cta/20 hover:bg-cta/5 transition-colors"
+            >
+              <Eye className="w-3.5 h-3.5" /> Details
+            </Link>
+            <button
+              onClick={() => !soldOut && openRoomConfig(room.id)}
+              disabled={soldOut}
+              className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-colors ${
+                soldOut
+                  ? "bg-muted/20 text-muted cursor-not-allowed"
+                  : inCart
+                    ? "bg-cta/10 text-cta border border-cta"
+                    : "bg-cta text-white hover:bg-cta-hover"
+              }`}
+            >
+              {soldOut ? "Sold Out" : inCart ? "Added ✓" : <>Select <ArrowRight className="w-3.5 h-3.5" /></>}
+            </button>
+          </div>
         </div>
         {soldOut && room.nextAvailableDates && (
           <div className="flex items-center gap-1.5 pt-2">

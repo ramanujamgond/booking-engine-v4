@@ -24,21 +24,26 @@ interface Room {
 interface ResultsGridProps {
   rooms: Room[];
   onSelectRoom: (roomId: number) => void;
+  viewMode?: "grid" | "list";
 }
 
-export default function ResultsGrid({ rooms, onSelectRoom }: ResultsGridProps) {
+export default function ResultsGrid({ rooms, onSelectRoom, viewMode = "grid" }: ResultsGridProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "space-y-4"}>
       {rooms.map((room, index) => (
         <motion.div
           key={room.id}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.05, duration: 0.3 }}
-          className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group"
+          className={`bg-white rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group ${
+            viewMode === "list" ? "flex flex-col md:flex-row" : ""
+          }`}
         >
           {/* Image */}
-          <div className="relative h-64 overflow-hidden">
+          <div className={`relative overflow-hidden ${
+            viewMode === "list" ? "md:w-80 h-64 md:h-auto flex-shrink-0" : "h-64"
+          }`}>
             <Image
               src={room.image}
               alt={room.name}
@@ -66,7 +71,7 @@ export default function ResultsGrid({ rooms, onSelectRoom }: ResultsGridProps) {
           </div>
 
           {/* Content */}
-          <div className="p-6">
+          <div className={`p-6 ${viewMode === "list" ? "flex-1 flex flex-col" : ""}`}>
             {/* Header */}
             <div className="mb-3">
               <div className="flex items-start justify-between gap-2 mb-2">
@@ -75,7 +80,7 @@ export default function ResultsGrid({ rooms, onSelectRoom }: ResultsGridProps) {
                 </h3>
                 <Badge variant="default">{room.bestFor}</Badge>
               </div>
-              <p className="text-sm text-muted line-clamp-2">
+              <p className={`text-sm text-muted ${viewMode === "grid" ? "line-clamp-2" : "line-clamp-3"}`}>
                 {room.description}
               </p>
             </div>
@@ -97,8 +102,8 @@ export default function ResultsGrid({ rooms, onSelectRoom }: ResultsGridProps) {
             </div>
 
             {/* Highlights */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              {room.highlights.slice(0, 3).map((highlight, idx) => (
+            <div className={`flex flex-wrap gap-2 mb-4 ${viewMode === "list" ? "flex-1" : ""}`}>
+              {room.highlights.slice(0, viewMode === "list" ? 4 : 3).map((highlight, idx) => (
                 <span
                   key={idx}
                   className="inline-flex items-center rounded bg-[#E8E3DA] px-2 py-1 text-xs text-[#1A1A1A]"
@@ -109,7 +114,9 @@ export default function ResultsGrid({ rooms, onSelectRoom }: ResultsGridProps) {
             </div>
 
             {/* Price and CTA */}
-            <div className="flex items-end justify-between pt-4 border-t border-border-light">
+            <div className={`flex items-end justify-between pt-4 border-t border-border-light ${
+              viewMode === "list" ? "mt-auto" : ""
+            }`}>
               <div>
                 {room.originalRate && (
                   <p className="text-xs text-muted line-through mb-1">

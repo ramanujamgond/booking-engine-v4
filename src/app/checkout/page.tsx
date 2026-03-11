@@ -1,20 +1,51 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useBooking } from "@/lib/booking-context";
 import { mealPlans, addOns } from "@/lib/mock-data";
 import { ArrowLeft, Shield, Lock, CreditCard, User, Mail, Phone, X, Star, Check, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import AddOnsModal from "@/components/AddOnsModal";
+import CouponInput from "@/components/CouponInput";
+import PriceBreakdown from "@/components/PriceBreakdown";
 
 export default function CheckoutPage() {
-  const { state, removeFromCart, nights, cartTotal, toggleAddOn } = useBooking();
+  const router = useRouter();
+  const { state, removeFromCart, nights, cartTotal, toggleAddOn, applyCoupon, removeCoupon, fp } = useBooking();
   const [showAddOns, setShowAddOns] = useState(false);
+  const [couponError, setCouponError] = useState("");
 
   const addOnTotal = state.selectedAddOns.reduce((sum, id) => {
     const a = addOns.find((x) => x.id === id);
     return sum + (a?.price ?? 0);
   }, 0);
-  const grandTotal = cartTotal + addOnTotal;
+  
+  const subtotal = cartTotal + addOnTotal;
+  
+  // Calculate discount
+  let discountAmount = 0;
+  if (state.appliedCoupon) {
+    if (state.appliedCoupon.type === "percentage") {
+      discountAmount = (subtotal * state.appliedCoupon.discount) / 100;
+    } else {
+      discountAmount = state.appliedCoupon.discount;
+    }
+  }
+
+  const handleApplyCoupon = (code: string) => {
+    const success = applyCoupon(code);
+    if (!success) {
+      setCouponError("Invalid coupon code");
+      setTimeout(() => setCouponError(""), 3000);
+    } else {
+      setCouponError("");
+    }
+  };
+
+  const handleConfirmBooking = () => {
+    const bookingId = "BK" + Date.now().toString(36).toUpperCase();
+    router.push(`/confirmation/${bookingId}`);
+  };
 
   if (state.cart.length === 0) {
     return (
@@ -94,38 +125,49 @@ export default function CheckoutPage() {
               <h2 className="text-sm font-semibold mb-3">Guest Details</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                 <div>
-                  <label className="text-[11px] text-muted font-medium mb-1 block">First Name</label>
+                  <label className="text-[11px] text-muted font-medium mb-1 block">First Name *</label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
-                    <input type="text" placeholder="John" className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
+                    <input type="text" placeholder="John" required className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-[11px] text-muted font-medium mb-1 block">Last Name</label>
+                  <label className="text-[11px] text-muted font-medium mb-1 block">Last Name *</label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
-                    <input type="text" placeholder="Doe" className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
+                    <input type="text" placeholder="Doe" required className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
                   </div>
                 </div>
               </div>
               <div className="mb-3">
-                <label className="text-[11px] text-muted font-medium mb-1 block">Email</label>
+                <label className="text-[11px] text-muted font-medium mb-1 block">Email *</label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
-                  <input type="email" placeholder="john@example.com" className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
+                  <input type="email" placeholder="john@example.com" required className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
                 </div>
+                <p className="text-[10px] text-muted mt-1">Confirmation will be sent to this email</p>
               </div>
               <div className="mb-3">
-                <label className="text-[11px] text-muted font-medium mb-1 block">Phone</label>
+                <label className="text-[11px] text-muted font-medium mb-1 block">Phone *</label>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
-                  <input type="tel" placeholder="+1 234 567 8900" className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
+                  <input type="tel" placeholder="+1 234 567 8900" required className="w-full pl-9 pr-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30" />
                 </div>
               </div>
               <div>
                 <label className="text-[11px] text-muted font-medium mb-1 block">Special Requests (optional)</label>
-                <textarea placeholder="Late check-in, high floor, etc." rows={2} className="w-full px-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30 resize-none" />
+                <textarea placeholder="Late check-in, high floor, extra pillows, etc." rows={3} className="w-full px-3 py-2 bg-bg rounded-lg text-sm border border-border-light focus:outline-none focus:ring-2 focus:ring-cta/30 resize-none" />
               </div>
+            </div>
+
+            {/* Terms & Conditions */}
+            <div className="bg-white rounded-xl border border-border-light p-4">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" required className="mt-1 accent-cta" />
+                <div className="text-xs text-muted">
+                  <p>I agree to the <a href="#" className="text-cta hover:underline">Terms & Conditions</a>, <a href="#" className="text-cta hover:underline">Privacy Policy</a>, and <a href="#" className="text-cta hover:underline">Cancellation Policy</a>. I understand that my booking is subject to availability and confirmation.</p>
+                </div>
+              </label>
             </div>
 
             {/* Payment */}
@@ -165,35 +207,52 @@ export default function CheckoutPage() {
           {/* Right — Price Summary (sticky) */}
           <div className="lg:col-span-1">
             <div className="bg-white rounded-xl border border-border-light p-4 sticky top-4">
-              <h2 className="text-sm font-semibold mb-3">Price Summary</h2>
-              <div className="space-y-2 text-xs">
-                {state.cart.map((item, i) => {
-                  const meal = mealPlans.find((m) => m.id === item.mealPlanId);
-                  return (
-                    <div key={i} className="flex justify-between">
-                      <span className="text-muted">{item.roomName} ({meal?.shortCode})</span>
-                      <span>${(item.baseRate + item.mealPlanPrice) * nights}</span>
-                    </div>
-                  );
-                })}
-                {state.selectedAddOns.map((id) => {
-                  const a = addOns.find((x) => x.id === id);
-                  if (!a) return null;
-                  return (
-                    <div key={id} className="flex justify-between">
-                      <span className="text-muted">{a.name}</span>
-                      <span>${a.price}</span>
-                    </div>
-                  );
-                })}
-                <div className="border-t border-border-light pt-2 mt-2 flex justify-between text-sm font-semibold">
-                  <span>Total</span>
-                  <span>${grandTotal}</span>
-                </div>
-                <p className="text-[10px] text-muted">Taxes & fees included</p>
+              <h2 className="text-sm font-semibold mb-4">Price Summary</h2>
+              
+              {/* Coupon Input */}
+              <div className="mb-4">
+                <CouponInput
+                  onApply={handleApplyCoupon}
+                  appliedCoupon={state.appliedCoupon}
+                  onRemove={removeCoupon}
+                />
+                {couponError && (
+                  <p className="text-xs text-error mt-1">{couponError}</p>
+                )}
               </div>
 
-              <button className="w-full mt-4 bg-cta text-white text-sm font-semibold py-3 rounded-full hover:bg-cta-hover transition-colors">
+              {/* Price Breakdown */}
+              <PriceBreakdown
+                items={[
+                  ...state.cart.map((item, i) => {
+                    const meal = mealPlans.find((m) => m.id === item.mealPlanId);
+                    return {
+                      label: `${item.roomName} (${meal?.shortCode})`,
+                      amount: (item.baseRate + item.mealPlanPrice) * nights,
+                      detail: `${nights} night${nights > 1 ? "s" : ""}`,
+                    };
+                  }),
+                  ...state.selectedAddOns.map((id) => {
+                    const a = addOns.find((x) => x.id === id);
+                    return {
+                      label: a?.name || "",
+                      amount: a?.price || 0,
+                    };
+                  }),
+                ]}
+                nights={nights}
+                subtotal={subtotal}
+                discount={discountAmount}
+                discountLabel={state.appliedCoupon ? `${state.appliedCoupon.code} Applied` : undefined}
+                formatPrice={fp}
+                showCurrencySelector={true}
+                showTaxBreakdown={true}
+              />
+
+              <button 
+                onClick={handleConfirmBooking}
+                className="w-full mt-4 bg-cta text-white text-sm font-semibold py-3 rounded-full hover:bg-cta-hover transition-colors"
+              >
                 Confirm Booking
               </button>
 

@@ -1,17 +1,29 @@
 "use client";
 import { motion } from "framer-motion";
-import { Calendar, User, Settings, LogOut } from "lucide-react";
+import { Calendar, User, Settings, LogOut, Bell, MapPin, AlertCircle } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
 
 interface AccountSidebarProps {
-  activeTab: "bookings" | "profile" | "preferences";
-  onTabChange: (tab: "bookings" | "profile" | "preferences") => void;
+  activeTab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency";
+  onTabChange: (tab: "bookings" | "profile" | "preferences" | "contact" | "addresses" | "emergency") => void;
 }
 
 export default function AccountSidebar({ activeTab, onTabChange }: AccountSidebarProps) {
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    // Force immediate navigation to home page
+    window.location.replace("/");
+  };
+
   const tabs = [
     { id: "bookings" as const, label: "My Bookings", icon: Calendar },
     { id: "profile" as const, label: "Profile", icon: User },
     { id: "preferences" as const, label: "Preferences", icon: Settings },
+    { id: "contact" as const, label: "Contact Preferences", icon: Bell },
+    { id: "addresses" as const, label: "Saved Addresses", icon: MapPin },
+    { id: "emergency" as const, label: "Emergency Contact", icon: AlertCircle },
   ];
 
   return (
@@ -44,7 +56,10 @@ export default function AccountSidebar({ activeTab, onTabChange }: AccountSideba
       </nav>
 
       <div className="mt-6 pt-6 border-t border-border-light">
-        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-error hover:bg-error/10 transition-colors">
+        <button 
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-error hover:bg-error/10 transition-colors"
+        >
           <LogOut className="w-4 h-4" />
           Sign Out
         </button>

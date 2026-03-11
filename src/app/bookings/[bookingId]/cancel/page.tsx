@@ -122,13 +122,22 @@ export default function CancelBookingPage() {
         className="max-w-3xl mx-auto px-4"
       >
         {/* Back Button */}
-        <button
-          onClick={() => router.back()}
-          className="flex items-center gap-2 text-sm text-muted hover:text-text transition-colors mb-6"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Booking Details
-        </button>
+        <div className="flex items-center gap-4 mb-6">
+          <button
+            onClick={() => router.back()}
+            className="flex items-center gap-2 text-sm text-muted hover:text-text transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Booking Details
+          </button>
+          <span className="text-muted">|</span>
+          <button
+            onClick={() => router.push("/account")}
+            className="text-sm text-muted hover:text-text transition-colors"
+          >
+            My Bookings
+          </button>
+        </div>
 
         {/* Header with Warning */}
         <motion.div

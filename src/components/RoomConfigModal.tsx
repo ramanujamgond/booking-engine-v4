@@ -5,6 +5,7 @@ import { X, Minus, Plus, Check, Users, UtensilsCrossed, Images, Hash } from "luc
 import { useBooking } from "@/lib/booking-context";
 import { rooms, mealPlans } from "@/lib/mock-data";
 import ImageGallery from "./ImageGallery";
+import AddOnsModal from "./AddOnsModal";
 
 interface RoomGuests {
   adults: number;
@@ -22,6 +23,7 @@ export default function RoomConfigModal() {
     { adults: Math.min(remainingAdults, room?.maxAdults ?? 1), children: 0 },
   ]);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [showAddOns, setShowAddOns] = useState(false);
 
   useEffect(() => {
     setPerRoom((prev) => {
@@ -71,6 +73,8 @@ export default function RoomConfigModal() {
     setMealPlanId("ep");
     setQuantity(1);
     setPerRoom([{ adults: 1, children: 0 }]);
+    // Show add-ons modal after adding to cart
+    setShowAddOns(true);
   };
 
   // Stepper component
@@ -260,6 +264,8 @@ export default function RoomConfigModal() {
       {galleryOpen && (
         <ImageGallery images={galleryImages} onClose={() => setGalleryOpen(false)} />
       )}
+      
+      {showAddOns && <AddOnsModal onClose={() => setShowAddOns(false)} />}
     </AnimatePresence>
   );
 }

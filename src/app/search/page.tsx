@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Filter, X } from "lucide-react";
+import { Filter, X, Grid3x3, List } from "lucide-react";
 import SearchHeader from "@/components/search/SearchHeader";
 import FilterSidebar, { FilterState } from "@/components/search/FilterSidebar";
 import SortDropdown, { SortOption } from "@/components/search/SortDropdown";
@@ -32,6 +32,9 @@ export default function SearchPage() {
 
   // Sort state
   const [sortBy, setSortBy] = useState<SortOption>("popular");
+
+  // View mode state
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   // Mobile filter modal state
   const [showMobileFilters, setShowMobileFilters] = useState(false);
@@ -183,6 +186,32 @@ export default function SearchPage() {
                     )}
                   </button>
 
+                  {/* View Mode Toggle */}
+                  <div className="hidden md:flex items-center gap-1 bg-white rounded-lg border border-border-light p-1">
+                    <button
+                      onClick={() => setViewMode("grid")}
+                      className={`p-2 rounded transition-colors ${
+                        viewMode === "grid"
+                          ? "bg-[#2D6A4F] text-white"
+                          : "text-muted hover:text-text"
+                      }`}
+                      title="Grid view"
+                    >
+                      <Grid3x3 className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setViewMode("list")}
+                      className={`p-2 rounded transition-colors ${
+                        viewMode === "list"
+                          ? "bg-[#2D6A4F] text-white"
+                          : "text-muted hover:text-text"
+                      }`}
+                      title="List view"
+                    >
+                      <List className="w-4 h-4" />
+                    </button>
+                  </div>
+
                   {/* Sort Dropdown */}
                   <SortDropdown value={sortBy} onChange={setSortBy} />
                 </div>
@@ -260,7 +289,11 @@ export default function SearchPage() {
 
               {/* Results Grid or Empty State */}
               {filteredAndSortedRooms.length > 0 ? (
-                <ResultsGrid rooms={filteredAndSortedRooms} onSelectRoom={handleSelectRoom} />
+                <ResultsGrid 
+                  rooms={filteredAndSortedRooms} 
+                  onSelectRoom={handleSelectRoom}
+                  viewMode={viewMode}
+                />
               ) : (
                 <NoResultsState
                   onClearFilters={handleClearFilters}

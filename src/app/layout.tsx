@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { BookingProvider } from "@/lib/booking-context";
+import { AuthProvider } from "@/lib/auth-context";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import RoomConfigModal from "@/components/RoomConfigModal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,10 +19,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Josefin+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-screen">
-        <BookingProvider>
-          {children}
-          <ThemeSwitcher />
-        </BookingProvider>
+        <AuthProvider>
+          <BookingProvider>
+            {children}
+            <RoomConfigModal />
+            <ThemeSwitcher />
+          </BookingProvider>
+        </AuthProvider>
       </body>
     </html>
   );
