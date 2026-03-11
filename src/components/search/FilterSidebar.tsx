@@ -121,33 +121,20 @@ export default function FilterSidebar({
       <div className="p-6 space-y-6">
         {/* Price Range */}
         <div>
-          <h4 className="font-semibold text-text mb-3">Price Range</h4>
+          <h4 className="font-semibold text-text mb-3">Maximum Price</h4>
           <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <input
-                type="range"
-                min="0"
-                max="3000"
-                step="50"
-                value={localFilters.priceRange[0]}
-                onChange={(e) => handlePriceChange(0, parseInt(e.target.value))}
-                className="flex-1 h-2 bg-border-light rounded-lg appearance-none cursor-pointer accent-[#2D6A4F]"
-              />
-            </div>
-            <div className="flex items-center gap-3">
-              <input
-                type="range"
-                min="0"
-                max="3000"
-                step="50"
-                value={localFilters.priceRange[1]}
-                onChange={(e) => handlePriceChange(1, parseInt(e.target.value))}
-                className="flex-1 h-2 bg-border-light rounded-lg appearance-none cursor-pointer accent-[#2D6A4F]"
-              />
-            </div>
+            <input
+              type="range"
+              min="0"
+              max="3000"
+              step="50"
+              value={localFilters.priceRange[1]}
+              onChange={(e) => handlePriceChange(1, parseInt(e.target.value))}
+              className="w-full h-2 bg-border-light rounded-lg appearance-none cursor-pointer accent-[#2D6A4F]"
+            />
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted">${localFilters.priceRange[0]}</span>
-              <span className="text-muted">${localFilters.priceRange[1]}</span>
+              <span className="text-muted">$0</span>
+              <span className="font-semibold text-text">${localFilters.priceRange[1]}</span>
             </div>
           </div>
         </div>

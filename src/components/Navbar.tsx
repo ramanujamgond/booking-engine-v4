@@ -35,7 +35,6 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-5 text-xs font-medium">
-          <Link href="/search" className="hover:text-cta transition-colors">Search</Link>
           <a href="/#rooms" className="hover:text-cta transition-colors">Rooms</a>
           <a href="/packages" className="hover:text-cta transition-colors">Packages</a>
           <a href="/experiences" className="hover:text-cta transition-colors">Experiences</a>
