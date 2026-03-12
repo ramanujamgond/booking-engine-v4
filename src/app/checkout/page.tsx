@@ -265,6 +265,14 @@ function CheckoutContent() {
                       <p className="text-sm font-semibold">${tourTotal.toFixed(0)}</p>
                       <p className="text-[10px] text-muted">{selectedTour.days} days</p>
                     </div>
+                    <button 
+                      onClick={() => router.push(`/tours/${selectedTour.id}`)} 
+                      className="text-muted hover:text-cta shrink-0" 
+                      aria-label="Change selection"
+                      title="Change selection"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
                 ) : selectedExperience ? (
                   // Experience booking
@@ -294,6 +302,14 @@ function CheckoutContent() {
                       <p className="text-sm font-semibold">${experienceTotal}</p>
                       <p className="text-[10px] text-muted">{selectedExperience.duration}</p>
                     </div>
+                    <button 
+                      onClick={() => router.push(`/experiences/${selectedExperience.id}`)} 
+                      className="text-muted hover:text-cta shrink-0" 
+                      aria-label="Change selection"
+                      title="Change selection"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
                 ) : selectedPackage ? (
                   // Package booking
@@ -321,6 +337,14 @@ function CheckoutContent() {
                       <p className="text-sm font-semibold">${selectedPackage.price}</p>
                       <p className="text-[10px] text-muted">${selectedPackage.perNight}/night</p>
                     </div>
+                    <button 
+                      onClick={() => router.push('/packages')} 
+                      className="text-muted hover:text-cta shrink-0" 
+                      aria-label="Change selection"
+                      title="Change selection"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
                 ) : (
                   // Room bookings
@@ -561,41 +585,56 @@ function CheckoutContent() {
 
               {/* Price Breakdown */}
               <PriceBreakdown
-                items={
-                  selectedPackage
-                    ? [
-                        {
-                          label: selectedPackage.name,
-                          amount: selectedPackage.price,
-                          detail: `${selectedPackage.nights} night${selectedPackage.nights > 1 ? "s" : ""}`,
-                        },
-                        ...state.selectedAddOns.map((id) => {
-                          const a = addOns.find((x) => x.id === id);
-                          return {
-                            label: a?.name || "",
-                            amount: a?.price || 0,
-                          };
-                        }),
-                      ]
-                    : [
-                        ...state.cart.map((item, i) => {
-                          const meal = mealPlans.find((m) => m.id === item.mealPlanId);
-                          return {
-                            label: `${item.roomName} (${meal?.shortCode})`,
-                            amount: (item.baseRate + item.mealPlanPrice) * nights,
-                            detail: `${nights} night${nights > 1 ? "s" : ""}`,
-                          };
-                        }),
-                        ...state.selectedAddOns.map((id) => {
-                          const a = addOns.find((x) => x.id === id);
-                          return {
-                            label: a?.name || "",
-                            amount: a?.price || 0,
-                          };
-                        }),
-                      ]
-                }
-                nights={selectedPackage ? selectedPackage.nights : nights}
+                items={[
+                  // Tour booking
+                  ...(selectedTour ? [{
+                    label: selectedTour.name,
+                    amount: tourTotal,
+                    detail: `${selectedTour.duration} · ${tourAdults + tourChildren} traveler${tourAdults + tourChildren > 1 ? 's' : ''}`,
+                  }] : []),
+                  // Experience booking
+                  ...(selectedExperience ? [{
+                    label: selectedExperience.name,
+                    amount: experienceTotal,
+                    detail: `${selectedExperience.duration} · ${experienceAdults + experienceChildren} participant${experienceAdults + experienceChildren > 1 ? 's' : ''}`,
+                  }] : []),
+                  // Package booking
+                  ...(selectedPackage ? [{
+                    label: selectedPackage.name,
+                    amount: selectedPackage.price,
+                    detail: `${selectedPackage.nights} night${selectedPackage.nights > 1 ? "s" : ""}`,
+                  }] : []),
+                  // Room bookings
+                  ...state.cart.map((item) => {
+                    const meal = mealPlans.find((m) => m.id === item.mealPlanId);
+                    return {
+                      label: `${item.roomName} (${meal?.shortCode})`,
+                      amount: (item.baseRate + item.mealPlanPrice) * nights,
+                      detail: `${nights} night${nights > 1 ? "s" : ""}`,
+                    };
+                  }),
+                  // Old add-ons system (from modal)
+                  ...state.selectedAddOns.map((id) => {
+                    const a = addOns.find((x) => x.id === id);
+                    return {
+                      label: a?.name || "",
+                      amount: a?.price || 0,
+                    };
+                  }),
+                  // Add-ons cart (from marketplace)
+                  ...addonsCart.map((item) => ({
+                    label: item.serviceName,
+                    amount: item.price * item.quantity,
+                    detail: item.quantity > 1 ? `Qty: ${item.quantity}` : undefined,
+                  })),
+                  // Itinerary items
+                  ...(itinerary && itinerary.items.length > 0 ? [{
+                    label: `Itinerary (${itinerary.items.length} activities)`,
+                    amount: itineraryTotal,
+                    detail: `Planned activities`,
+                  }] : []),
+                ]}
+                nights={selectedPackage ? selectedPackage.nights : selectedTour ? selectedTour.nights : nights}
                 subtotal={subtotal}
                 discount={discountAmount}
                 discountLabel={state.appliedCoupon ? `${state.appliedCoupon.code} Applied` : undefined}
