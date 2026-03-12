@@ -492,7 +492,15 @@ export default function TourDetailPage() {
                 </div>
 
                 <button
-                  onClick={() => router.push(`/tours/${tour.id}/book`)}
+                  onClick={() => {
+                    const params = new URLSearchParams({
+                      tourId: tour.id.toString(),
+                      tourDate: selectedDate,
+                      tourAdults: adults.toString(),
+                      tourChildren: children.toString(),
+                    });
+                    router.push(`/checkout?${params.toString()}`);
+                  }}
                   className="w-full bg-cta text-white text-base font-semibold py-3.5 rounded-lg hover:bg-cta-hover transition-colors mb-3"
                 >
                   Book Now
