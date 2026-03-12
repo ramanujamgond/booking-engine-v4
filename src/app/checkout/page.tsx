@@ -17,11 +17,15 @@ function CheckoutContent() {
   const searchParams = useSearchParams();
   const packageId = searchParams.get("packageId");
   const experienceId = searchParams.get("experienceId");
+  const tourId = searchParams.get("tourId");
   const addonsOnly = searchParams.get("addons") === "true";
   const experienceDate = searchParams.get("date");
   const experienceTime = searchParams.get("time");
   const experienceAdults = parseInt(searchParams.get("adults") || "0");
   const experienceChildren = parseInt(searchParams.get("children") || "0");
+  const tourDate = searchParams.get("tourDate");
+  const tourAdults = parseInt(searchParams.get("tourAdults") || "2");
+  const tourChildren = parseInt(searchParams.get("tourChildren") || "0");
   
   const { state, removeFromCart, nights, cartTotal, toggleAddOn, applyCoupon, removeCoupon, fp } = useBooking();
   const { cart: addonsCart, removeFromCart: removeAddonFromCart, updateQuantity, cartTotal: addonsCartTotal, clearCart } = useCart();
@@ -36,6 +40,9 @@ function CheckoutContent() {
   // Get experience if experienceId is provided
   const selectedExperience = experienceId ? experiences.find(e => e.id === parseInt(experienceId)) : null;
   
+  // Get tour if tourId is provided
+  const selectedTour = tourId ? require("@/lib/mock-data").tourPackages.find((t: any) => t.id === parseInt(tourId)) : null;
+  
   // Calculate experience total
   let experienceTotal = 0;
   if (selectedExperience) {
@@ -47,6 +54,33 @@ function CheckoutContent() {
       if (totalParticipants > 2) {
         experienceTotal += (totalParticipants - 2) * 90;
       }
+    }
+  }
+
+  // Calculate tour total
+  let tourTotal = 0;
+  if (selectedTour) {
+    const totalTravelers = tourAdults + tourChildren;
+    let discount = 0;
+    
+    if (totalTravelers === 1) {
+      tourTotal = selectedTour.pricePerPerson + selectedTour.groupDiscounts.solo;
+    } else if (totalTravelers === 2) {
+      discount = selectedTour.groupDiscounts.couple;
+      const basePrice = selectedTour.pricePerPerson * tourAdults + selectedTour.childPrice * tourChildren;
+      tourTotal = basePrice * (1 - discount / 100);
+    } else if (totalTravelers <= 4) {
+      discount = selectedTour.groupDiscounts.smallGroup;
+      const basePrice = selectedTour.pricePerPerson * tourAdults + selectedTour.childPrice * tourChildren;
+      tourTotal = basePrice * (1 - discount / 100);
+    } else if (totalTravelers <= 8) {
+      discount = selectedTour.groupDiscounts.group;
+      const basePrice = selectedTour.pricePerPerson * tourAdults + selectedTour.childPrice * tourChildren;
+      tourTotal = basePrice * (1 - discount / 100);
+    } else {
+      discount = selectedTour.groupDiscounts.largeGroup;
+      const basePrice = selectedTour.pricePerPerson * tourAdults + selectedTour.childPrice * tourChildren;
+      tourTotal = basePrice * (1 - discount / 100);
     }
   }
 
@@ -64,6 +98,9 @@ function CheckoutContent() {
   if (addonsOnly) {
     // Only add-ons from cart
     subtotal = addonsCartTotal;
+  } else if (selectedTour) {
+    // Tour + add-ons from both systems + itinerary
+    subtotal = tourTotal + bookingAddOnsTotal + addonsCartTotal + itineraryTotal;
   } else if (selectedExperience) {
     // Experience + add-ons from both systems + itinerary
     subtotal = experienceTotal + bookingAddOnsTotal + addonsCartTotal + itineraryTotal;
@@ -106,7 +143,7 @@ function CheckoutContent() {
   // Check if there's anything to checkout
   const hasItems = addonsOnly 
     ? addonsCart.length > 0
-    : (selectedPackage || selectedExperience || state.cart.length > 0 || (itinerary && itinerary.items.length > 0));
+    : (selectedTour || selectedPackage || selectedExperience || state.cart.length > 0 || (itinerary && itinerary.items.length > 0));
 
   if (!hasItems) {
     return (
@@ -128,8 +165,8 @@ function CheckoutContent() {
       {/* Top bar */}
       <div className="bg-white border-b border-border-light">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
-          <Link href={selectedExperience ? "/experiences" : selectedPackage ? "/packages" : "/"} className="flex items-center gap-2 text-sm font-medium text-muted hover:text-text transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to {selectedExperience ? "experiences" : selectedPackage ? "packages" : "rooms"}
+          <Link href={selectedTour ? "/tours" : selectedExperience ? "/experiences" : selectedPackage ? "/packages" : "/"} className="flex items-center gap-2 text-sm font-medium text-muted hover:text-text transition-colors">
+            <ArrowLeft className="w-4 h-4" /> Back to {selectedTour ? "tours" : selectedExperience ? "experiences" : selectedPackage ? "packages" : "rooms"}
           </Link>
           <div className="flex items-center gap-3 text-[11px] text-muted">
             <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5 text-cta" /> Best Rate</span>
@@ -149,7 +186,7 @@ function CheckoutContent() {
               <h2 className="text-sm font-semibold mb-3">Your Booking</h2>
               <div className="space-y-2">
                 {/* Itinerary-only booking */}
-                {!selectedPackage && !selectedExperience && state.cart.length === 0 && itinerary && itinerary.items.length > 0 ? (
+                {!selectedTour && !selectedPackage && !selectedExperience && state.cart.length === 0 && itinerary && itinerary.items.length > 0 ? (
                   <>
                     <div className="bg-gradient-to-r from-cta/10 to-purple-500/10 rounded-lg p-3 mb-2">
                       <div className="flex items-center gap-2">
@@ -199,6 +236,36 @@ function CheckoutContent() {
                       </div>
                     ))}
                   </>
+                ) : selectedTour ? (
+                  // Tour package booking
+                  <div className="flex items-center gap-3 bg-bg rounded-lg p-3">
+                    <img src={selectedTour.image} alt={selectedTour.name} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium">{selectedTour.name}</p>
+                      <p className="text-[11px] text-muted flex items-center gap-2 flex-wrap">
+                        <span className="flex items-center gap-1"><CalendarDays className="w-3 h-3" /> {tourDate ? new Date(tourDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : "N/A"}</span>
+                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {selectedTour.duration}</span>
+                        <span className="flex items-center gap-1"><Users className="w-3 h-3" /> {tourAdults} adult{tourAdults > 1 ? "s" : ""}{tourChildren > 0 ? `, ${tourChildren} child${tourChildren > 1 ? "ren" : ""}` : ""}</span>
+                      </p>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        <span className="inline-flex items-center text-[9px] bg-white px-1.5 py-0.5 rounded-full text-cta font-medium">
+                          {selectedTour.theme}
+                        </span>
+                        <span className="inline-flex items-center text-[9px] bg-white px-1.5 py-0.5 rounded-full text-muted">
+                          {selectedTour.difficulty}
+                        </span>
+                        {tourAdults + tourChildren > 2 && (
+                          <span className="inline-flex items-center text-[9px] bg-green-100 px-1.5 py-0.5 rounded-full text-green-700 font-medium">
+                            Group discount applied
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="text-sm font-semibold">${tourTotal.toFixed(0)}</p>
+                      <p className="text-[10px] text-muted">{selectedTour.days} days</p>
+                    </div>
+                  </div>
                 ) : selectedExperience ? (
                   // Experience booking
                   <div className="flex items-center gap-3 bg-bg rounded-lg p-3">
